@@ -1,0 +1,70 @@
+{
+  "targetid": 39627808141478531,
+  "coadd": "coadd-main-bright-12289.fits",
+  "profile_fits": [
+    {
+      "line": "H-delta",
+      "half_window_angstrom": 12,
+      "rv_kms": -167.99394799037233,
+      "depth": 0.9393026002804805,
+      "width_angstrom": 5.009984749833578
+    },
+    {
+      "line": "H-delta",
+      "half_window_angstrom": 20,
+      "rv_kms": -163.20054050889118,
+      "depth": 1.15530157083797,
+      "width_angstrom": 8.922191308987
+    },
+    {
+      "line": "H-delta",
+      "half_window_angstrom": 30,
+      "rv_kms": -181.78562601364337,
+      "depth": 0.9203886763165489,
+      "width_angstrom": 8.359777127280704
+    },
+    {
+      "line": "H-gamma",
+      "half_window_angstrom": 12,
+      "rv_kms": -87.48859503578291,
+      "depth": 1.3748386270257553,
+      "width_angstrom": 6.59043731947469
+    },
+    {
+      "line": "H-gamma",
+      "half_window_angstrom": 20,
+      "rv_kms": -60.493119700256585,
+      "depth": 1.1228694765641005,
+      "width_angstrom": 7.0909688174650976
+    },
+    {
+      "line": "H-gamma",
+      "half_window_angstrom": 30,
+      "rv_kms": -92.00154239367518,
+      "depth": 0.9908428287152818,
+      "width_angstrom": 7.79440704195268
+    },
+    {
+      "line": "H-beta",
+      "half_window_angstrom": 12,
+      "rv_kms": -161.71727810592012,
+      "depth": 1.3666916017800197,
+      "width_angstrom": 9.029262613926386
+    },
+    {
+      "line": "H-beta",
+      "half_window_angstrom": 20,
+      "rv_kms": -118.40930322818714,
+      "depth": 0.8469705256582784,
+      "width_angstrom": 6.710868262768264
+    },
+    {
+      "line": "H-beta",
+      "half_window_angstrom": 30,
+      "rv_kms": -143.3546159937303,
+      "depth": 0.8352352660231935,
+      "width_angstrom": 8.579026950815981
+    }
+  ],
+  "median_rv_kms": -143.3546159937303
+}

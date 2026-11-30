@@ -10,6 +10,19 @@ checks, and selected orbit calculations. The [benchmark notes](docs/dr1-benchmar
 document the results and scientific limits. The [DR4 migration notes](docs/dr4.md)
 record the data model checks needed for the next release.
 
+## Results
+
+The [original entries plotted in the DR1 candidate figure](results/dr1-62266960/velocity_plot_examples.csv)
+and [fixed 12-candidate table](results/next-round/first12_candidates.csv) share
+the same source IDs, target IDs and row order. The
+[column guide](results/next-round/first12_columns.md) documents the velocity
+intervals and measurement provenance.
+
+The [DR1 benchmark outcomes](results/dr1-62266960/benchmark_outcomes.csv),
+[velocity intervals](results/dr1-62266960/velocity_intervals.csv) and
+[comparison figure](results/dr1-62266960/galactocentric-speed-errors.pdf)
+are also available in the repository.
+
 ## Reproduce the benchmark
 
 The public input files on NERSC are the DR1 MWS Iron v1.0 combined VAC, the
@@ -46,8 +59,8 @@ Additional compute entry points are available with
 `python -m hvs.epochs --help`, `python -m hvs.coverage --help` and
 `python -m hvs.compare --help`. Logs are in `logs/` and run products in
 `results/`. The survey catalogs, spectra, and temporary data stay on the
-compute system. Version control contains code, documentation, and aggregate
-public benchmark results.
+compute system. The repository contains code, documentation, and selected
+derived tables and figures from the public benchmark and candidate review.
 
 ## Review candidates
 

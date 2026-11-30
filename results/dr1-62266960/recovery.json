@@ -1,0 +1,15 @@
+{
+  "bound_gc:selected": 1,
+  "hvs:selected": 1,
+  "distance_conflict:selected": 1,
+  "external_control:absent_from_mws_crossmatch": 1,
+  "HVS:selected": 3,
+  "HVS:below_threshold": 4,
+  "BHB-HVS:below_threshold": 7,
+  "BHB-HVS:selected": 2,
+  "BHB-HVS:missing_distance": 2,
+  "Runaway:below_threshold": 21,
+  "Runaway:selected": 5,
+  "Runaway:absent_from_mws_crossmatch": 1,
+  "BelowZAMS:below_threshold": 8
+}

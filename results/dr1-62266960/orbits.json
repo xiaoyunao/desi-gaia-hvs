@@ -1,0 +1,289 @@
+{
+  "gala_version": "1.9.1",
+  "draws": 512,
+  "seed": 1600,
+  "window_myr": 500,
+  "step_myr": 0.25,
+  "results": [
+    {
+      "label": "DESI-312",
+      "distance_model": "SpecDis-v2.1",
+      "potential": "v2",
+      "distance_kpc": 4.7676002201512695,
+      "distance_sigma_kpc": 0.8294470766450738,
+      "speed_gc_kms_p16_50_84": [
+        247.02190216388829,
+        308.7608342371712,
+        385.03181679769864
+      ],
+      "escape_kms_p16_50_84": [
+        570.6928947538994,
+        572.1183275257895,
+        572.5072602242619
+      ],
+      "p_unbound": 0.0,
+      "first_crossing_kpc_p16_50_84": [
+        0.18285315570947852,
+        0.6957147462463923,
+        1.4694934248713003
+      ],
+      "first_crossing_myr_p16_50_84": [
+        116.90682368788028,
+        175.77609350048579,
+        303.2893289446801
+      ],
+      "p_first_crossing_within_1kpc_bounds": [
+        0.587890625,
+        0.587890625
+      ],
+      "no_crossing": 49,
+      "integration_failures": 0,
+      "max_relative_energy_drift": 8.143798846602349e-08
+    },
+    {
+      "label": "DESI-312",
+      "distance_model": "SpecDis-v2.1",
+      "potential": "v1",
+      "distance_kpc": 4.7676002201512695,
+      "distance_sigma_kpc": 0.8294470766450738,
+      "speed_gc_kms_p16_50_84": [
+        247.02190216388829,
+        308.7608342371712,
+        385.03181679769864
+      ],
+      "escape_kms_p16_50_84": [
+        573.340313529166,
+        574.8207246129149,
+        575.205972921019
+      ],
+      "p_unbound": 0.0,
+      "first_crossing_kpc_p16_50_84": [
+        0.28059967929465296,
+        1.0522926991991615,
+        2.267344265649443
+      ],
+      "first_crossing_myr_p16_50_84": [
+        111.35183381972092,
+        168.39081589502848,
+        294.15975055673186
+      ],
+      "p_first_crossing_within_1kpc_bounds": [
+        0.43359375,
+        0.43359375
+      ],
+      "no_crossing": 40,
+      "integration_failures": 0,
+      "max_relative_energy_drift": 1.2011730958603578e-07
+    },
+    {
+      "label": "DESI-312",
+      "distance_model": "published-distance",
+      "potential": "v2",
+      "distance_kpc": 4.78,
+      "distance_sigma_kpc": 0.83,
+      "speed_gc_kms_p16_50_84": [
+        247.86257344156678,
+        313.5252684430136,
+        384.4813694546901
+      ],
+      "escape_kms_p16_50_84": [
+        570.6913414659614,
+        572.1266055851505,
+        572.4908560439869
+      ],
+      "p_unbound": 0.0,
+      "first_crossing_kpc_p16_50_84": [
+        0.1901960200349971,
+        0.7677085912768667,
+        1.4869326324761947
+      ],
+      "first_crossing_myr_p16_50_84": [
+        117.28027140879941,
+        183.6328946369435,
+        302.5156887344058
+      ],
+      "p_first_crossing_within_1kpc_bounds": [
+        0.580078125,
+        0.580078125
+      ],
+      "no_crossing": 49,
+      "integration_failures": 0,
+      "max_relative_energy_drift": 1.220326268921691e-07
+    },
+    {
+      "label": "DESI-312",
+      "distance_model": "published-distance",
+      "potential": "v1",
+      "distance_kpc": 4.78,
+      "distance_sigma_kpc": 0.83,
+      "speed_gc_kms_p16_50_84": [
+        247.86257344156678,
+        313.5252684430136,
+        384.4813694546901
+      ],
+      "escape_kms_p16_50_84": [
+        573.3762586188186,
+        574.8255581875726,
+        575.1944015729667
+      ],
+      "p_unbound": 0.0,
+      "first_crossing_kpc_p16_50_84": [
+        0.289789194180217,
+        1.1409611647571616,
+        2.2362364636883023
+      ],
+      "first_crossing_myr_p16_50_84": [
+        111.80022877504857,
+        174.13708096586112,
+        287.9819002695764
+      ],
+      "p_first_crossing_within_1kpc_bounds": [
+        0.404296875,
+        0.404296875
+      ],
+      "no_crossing": 45,
+      "integration_failures": 0,
+      "max_relative_energy_drift": 1.1049386879128093e-07
+    },
+    {
+      "label": "DESI-HVS1",
+      "distance_model": "SpecDis-v2.1",
+      "potential": "v2",
+      "distance_kpc": 2.7118445057938625,
+      "distance_sigma_kpc": 0.45425652211338596,
+      "speed_gc_kms_p16_50_84": [
+        345.13110516965685,
+        390.59639107385556,
+        446.1760823812578
+      ],
+      "escape_kms_p16_50_84": [
+        559.8893760674779,
+        560.4520688389973,
+        560.6896262321958
+      ],
+      "p_unbound": 0.0,
+      "first_crossing_kpc_p16_50_84": [
+        0.7160950157640319,
+        1.120611995795187,
+        1.5935025612741642
+      ],
+      "first_crossing_myr_p16_50_84": [
+        14.805243631661577,
+        16.01896969659962,
+        17.552276352483556
+      ],
+      "p_first_crossing_within_1kpc_bounds": [
+        0.40625,
+        0.40625
+      ],
+      "no_crossing": 0,
+      "integration_failures": 0,
+      "max_relative_energy_drift": 4.3726792754010226e-09
+    },
+    {
+      "label": "DESI-HVS1",
+      "distance_model": "SpecDis-v2.1",
+      "potential": "v1",
+      "distance_kpc": 2.7118445057938625,
+      "distance_sigma_kpc": 0.45425652211338596,
+      "speed_gc_kms_p16_50_84": [
+        345.13110516965685,
+        390.59639107385556,
+        446.1760823812578
+      ],
+      "escape_kms_p16_50_84": [
+        562.0416509929634,
+        562.6059109427956,
+        562.8339497948078
+      ],
+      "p_unbound": 0.0,
+      "first_crossing_kpc_p16_50_84": [
+        0.676276344172409,
+        1.094865161917193,
+        1.5541953070546857
+      ],
+      "first_crossing_myr_p16_50_84": [
+        14.550074921818105,
+        15.722162308322861,
+        17.224666677827212
+      ],
+      "p_first_crossing_within_1kpc_bounds": [
+        0.431640625,
+        0.431640625
+      ],
+      "no_crossing": 0,
+      "integration_failures": 0,
+      "max_relative_energy_drift": 2.20601921922459e-08
+    },
+    {
+      "label": "DESI-HVS1",
+      "distance_model": "published-distance",
+      "potential": "v2",
+      "distance_kpc": 3.77,
+      "distance_sigma_kpc": 0.375,
+      "speed_gc_kms_p16_50_84": [
+        476.54176539565447,
+        523.828293888171,
+        565.5365523897193
+      ],
+      "escape_kms_p16_50_84": [
+        557.8065036690831,
+        558.6485041957217,
+        559.4703925740182
+      ],
+      "p_unbound": 0.2109375,
+      "first_crossing_kpc_p16_50_84": [
+        0.6391374106005503,
+        0.7914048429470005,
+        1.1648181298085611
+      ],
+      "first_crossing_myr_p16_50_84": [
+        13.348084245875034,
+        13.609063760753635,
+        14.283107553872297
+      ],
+      "p_first_crossing_within_1kpc_bounds": [
+        0.724609375,
+        0.724609375
+      ],
+      "no_crossing": 0,
+      "integration_failures": 0,
+      "max_relative_energy_drift": 6.580505006221426e-09
+    },
+    {
+      "label": "DESI-HVS1",
+      "distance_model": "published-distance",
+      "potential": "v1",
+      "distance_kpc": 3.77,
+      "distance_sigma_kpc": 0.375,
+      "speed_gc_kms_p16_50_84": [
+        476.54176539565447,
+        523.828293888171,
+        565.5365523897193
+      ],
+      "escape_kms_p16_50_84": [
+        559.8940327790675,
+        560.7663135559042,
+        561.6131896172291
+      ],
+      "p_unbound": 0.185546875,
+      "first_crossing_kpc_p16_50_84": [
+        0.5859655182664437,
+        0.7292075613968885,
+        1.0947106093128602
+      ],
+      "first_crossing_myr_p16_50_84": [
+        13.151774519589681,
+        13.410598593409167,
+        14.054888695479976
+      ],
+      "p_first_crossing_within_1kpc_bounds": [
+        0.7734375,
+        0.7734375
+      ],
+      "no_crossing": 0,
+      "integration_failures": 0,
+      "max_relative_energy_drift": 6.87988216696324e-09
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "blue_coadds": 48417,
+  "blue_unique_gaia_sources": 42053,
+  "hot_spectrum_coadds": 28399,
+  "union_coadds": 56662,
+  "rv_sn_prefilter_coadds": 2654,
+  "rv_sn_prefilter_unique_gaia_sources": 2408
+}

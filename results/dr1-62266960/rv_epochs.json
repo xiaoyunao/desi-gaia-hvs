@@ -1,0 +1,44 @@
+{
+  "DESI-312": {
+    "exposures": 1,
+    "warning_free_rvs": 1,
+    "warning_free_nights": 1,
+    "warning_free_rv_range_kms": [
+      -171.77378158799766,
+      -171.77378158799766
+    ]
+  },
+  "DESI-HVS1": {
+    "exposures": 1,
+    "warning_free_rvs": 1,
+    "warning_free_nights": 1,
+    "warning_free_rv_range_kms": [
+      -145.4440887975248,
+      -145.4440887975248
+    ]
+  },
+  "Bhat-01": {
+    "exposures": 1,
+    "warning_free_rvs": 0,
+    "warning_free_nights": 0,
+    "warning_free_rv_range_kms": []
+  },
+  "Bhat-28": {
+    "exposures": 2,
+    "warning_free_rvs": 2,
+    "warning_free_nights": 2,
+    "warning_free_rv_range_kms": [
+      508.186723642024,
+      517.2730630992678
+    ]
+  },
+  "M13-control": {
+    "exposures": 2,
+    "warning_free_rvs": 2,
+    "warning_free_nights": 2,
+    "warning_free_rv_range_kms": [
+      -248.12387018804552,
+      -238.832851648832
+    ]
+  }
+}

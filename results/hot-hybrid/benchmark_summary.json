@@ -1,0 +1,83 @@
+{
+  "literature_by_category": {
+    "bound_gc": {
+      "total": 1,
+      "in_mws": 1,
+      "spatial_spectrum_rescue": 0,
+      "kinematic_screen": 1,
+      "blue_parent": 0,
+      "hot_prefilter": 0,
+      "either_queue": 1
+    },
+    "hvs": {
+      "total": 1,
+      "in_mws": 1,
+      "spatial_spectrum_rescue": 0,
+      "kinematic_screen": 1,
+      "blue_parent": 0,
+      "hot_prefilter": 0,
+      "either_queue": 1
+    },
+    "distance_conflict": {
+      "total": 1,
+      "in_mws": 1,
+      "spatial_spectrum_rescue": 0,
+      "kinematic_screen": 1,
+      "blue_parent": 1,
+      "hot_prefilter": 1,
+      "either_queue": 1
+    },
+    "external_control": {
+      "total": 1,
+      "in_mws": 0,
+      "spatial_spectrum_rescue": 0,
+      "kinematic_screen": 0,
+      "blue_parent": 0,
+      "hot_prefilter": 0,
+      "either_queue": 0
+    },
+    "HVS": {
+      "total": 7,
+      "in_mws": 7,
+      "spatial_spectrum_rescue": 0,
+      "kinematic_screen": 3,
+      "blue_parent": 7,
+      "hot_prefilter": 6,
+      "either_queue": 7
+    },
+    "BHB-HVS": {
+      "total": 11,
+      "in_mws": 11,
+      "spatial_spectrum_rescue": 0,
+      "kinematic_screen": 2,
+      "blue_parent": 10,
+      "hot_prefilter": 11,
+      "either_queue": 11
+    },
+    "Runaway": {
+      "total": 27,
+      "in_mws": 26,
+      "spatial_spectrum_rescue": 1,
+      "kinematic_screen": 5,
+      "blue_parent": 19,
+      "hot_prefilter": 18,
+      "either_queue": 19
+    },
+    "BelowZAMS": {
+      "total": 8,
+      "in_mws": 8,
+      "spatial_spectrum_rescue": 0,
+      "kinematic_screen": 0,
+      "blue_parent": 6,
+      "hot_prefilter": 3,
+      "either_queue": 3
+    }
+  },
+  "diagnostic_quality_counts": {
+    "star_warn0": 100760,
+    "star_warn0_gaia_ruwe": 99903,
+    "speed_branch": 63264,
+    "gc_branch": 58843,
+    "gsr_branch": 6041
+  }
+}

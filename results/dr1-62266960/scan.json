@@ -1,0 +1,18 @@
+{
+  "counts": {
+    "mws_rows": 6372607,
+    "below_threshold": 3840369,
+    "missing_astrometry": 440123,
+    "missing_distance": 321753,
+    "non_primary": 442483,
+    "selected": 1327879,
+    "speed_branch": 63656,
+    "gc_branch": 59050,
+    "gsr_branch": 1233658
+  },
+  "mws": "mwsall-pix-iron.fits",
+  "specdis": "iron-yr1-v2.1.fits",
+  "speed_cut_kms": 400,
+  "radial_cut_kms": 300,
+  "row_limit": null
+}

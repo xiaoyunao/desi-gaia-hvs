@@ -1,0 +1,2 @@
+label,source_id,survey,program,healpix,targetid,ref_cat,ref_id,ref_epoch,raw_sep_arcsec,epoch_sep_arcsec,rvs_rows_in_pixel,redrock_path
+Bhat-26,1729529316590581248,main,bright,12289,39627808141478531,G2,1729529316590581248,2015.5,0.0018868962954853318,0.0001225046634733906,0,main/bright/122/12289/redrock-main-bright-12289.fits

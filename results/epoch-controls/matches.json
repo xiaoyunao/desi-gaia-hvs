@@ -1,0 +1,10 @@
+{
+  "n_controls": 124,
+  "raw_1arcsec": 124,
+  "raw_2arcsec": 124,
+  "propagated_1arcsec": 124,
+  "nearest_propagated": 124,
+  "multiple_candidates": 0,
+  "median_raw_sep_arcsec": 0.020865586571941454,
+  "median_matched_sep_arcsec": 8.254444192254732e-05
+}
