@@ -214,7 +214,8 @@ def distances_and_dr4(run, out):
                    for lab,color,marker in MODEL.values() if any(MODEL[r["distance_model"]][0]==lab for r in points)]
         if handles:
             handles.append(Line2D([],[],ls="none",marker="_",color="#60666D",label="Local escape speed"))
-            fig.legend(handles=handles,frameon=False,fontsize=8,ncol=4,loc="outside lower center")
+            fig.legend(handles=handles,frameon=False,fontsize=8,ncol=4,loc="upper center",
+                       bbox_to_anchor=(.5,-.02))
         tidy(axes)
         dump_csv(out / "04_distance_points.csv", points)
         save(fig,out,"04_distance_dependence")
