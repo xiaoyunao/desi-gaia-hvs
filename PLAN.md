@@ -24,8 +24,12 @@ validated pipeline as a reference for Gaia DR4 and later DESI spectroscopy.
 - [ ] Finish counting internal coadd and exposure RVS products and compare
   actual exposure IDs across productions. Check the RVS gaps against the
   corresponding redshift and fibermap rows.
-- [ ] Expand the model-aware candidate shortlist and finish primary-source
-  novelty checks for the physically strongest objects.
+- [x] Rerank the DR1 review pool with alternate distances and DESI–Gaia RV
+  agreement. Check the frozen sample and the follow-up shortlist against
+  available formal literature lists and SIMBAD bibliography.
+- [ ] Complete the still-missing publication table checks and validate
+  the strongest candidates with star-type-appropriate spectroscopic models,
+  interpretable distances, and independent RV epochs where available.
 - [ ] Recover the complete Bhat high-velocity selection with independent
   hot-star spectrum and SED fits. Compare main-sequence and horizontal-branch
   distances and evaluate the missing-distance cases.

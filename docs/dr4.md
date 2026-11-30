@@ -2,16 +2,18 @@
 
 The reference release is Gaia DR3. Its reader supplies Gaia source IDs, the
 catalog reference epoch, astrometric solution type, and the five-parameter
-covariance ingredients from the NERSC mirror. The public DR1 scan currently
-uses the MWS-provided DR3 association, with a separate audit against the mirror.
-The next catalog adapter should return the same quantities and preserve
-release-specific provenance alongside them.
+covariance ingredients from the NERSC mirror. The default public DR1 scan
+uses the MWS-provided DR3 association. Its optional association input was
+validated by rerunning the science selection against DR3 mirror astrometry on
+the review sample. The next catalog adapter should expose the same quantities
+where supported and retain the release-specific astrometric solution metadata.
 
 ## Release checks
 
 - Verify the released Gaia DR4 archive schema, data model and astrometric
   reference epoch. Inventory the NERSC mirror and its spatial partitioning.
-- Map the official DR3-to-DR4 association table as one-to-many. Record split,
+- Check the published `dr3_neighbourhood` schema and retain its one-to-many
+  associations. Record split,
   merged, ambiguous and unmatched sources. Keep DR3 and DR4 IDs as integers.
 - Read Gaia DR4 fields describing the winning solution, astrometry origin,
   parameter mask, reliability diagnostics, neighbor blending and NSS model.

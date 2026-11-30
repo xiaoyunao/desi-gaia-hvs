@@ -74,9 +74,10 @@ Bailer-Jones distances in parsecs and optional distance brackets in kiloparsecs.
 With `--gaia-photometry`, install `gaiadr3-zeropoint` for the optional Lindegren
 correction and two prior-sensitivity calculations. The Bailer-Jones models
 share Gaia data and their published quantiles are represented by positive
-approximate draws. `python -m hvs.science_shortlist` ranks sources using nearby
-distance alternatives and a direct GSR RV branch. Its ranking quantity is a
-triage score and uses three distance grid points rather than velocity posteriors.
+approximate draws. `python -m hvs.science_shortlist` uses alternative distance
+estimates and a direct GSR RV branch, with priority for DESI and Gaia RV
+agreement. Its distance triage score uses three points from each distance
+interval. Use the posterior calculation for scientific interpretation.
 
 See [PLAN.md](PLAN.md) and [WORKLOG.md](WORKLOG.md) for project continuity.
 

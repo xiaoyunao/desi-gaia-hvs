@@ -2,6 +2,17 @@
 
 ## 2026-11-30
 
+- Formed a large review pool with a separate GSR RV entry and retrieved
+  Bailer-Jones distance brackets. Updated `hvs/science_shortlist.py` to
+  rank stars with consistent independent Gaia RVs ahead of extreme but
+  uncorroborated DESI measurements. Rechecked the shortlisted identities
+  with the independent Gaia adapter and audited candidate tables and SIMBAD
+  aliases. Full checks of some literature samples remain open.
+- Counted both internal coadd products and the Loa exposure collection on
+  compute nodes. Validated the association of post-DR1 coadd rows from the
+  pilot sample and compared alternative distances. The candidate-level
+  RV and catalogue outputs are in the ignored results directory.
+
 - Recovered the original 12 plot examples from the scan and its frozen
   interval table in Slurm job 62275570. Joined the exact FITS measurement
   rows in `hvs/review.py` and verified their source IDs, target IDs and order.

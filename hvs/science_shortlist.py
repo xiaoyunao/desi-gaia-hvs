@@ -40,8 +40,15 @@ def choose(pool, distances, limit):
         labels = ["direct_gsr_rv"] if direct else []
         if converging:
             labels.append("both_gaia_distance_brackets_fast")
+        rv_gaia, rv_gaia_error = (number(row, k) for k in ("radial_velocity", "radial_velocity_error"))
+        rv_agreement = "Gaia_RV_unavailable"
+        if np.isfinite(rv_gaia + rv_gaia_error) and rv_gaia_error > 0:
+            delta = abs(rv_gaia - number(row, "VRAD"))
+            tolerance = max(12, 3 * np.hypot(rv_gaia_error, number(row, "VRAD_ERR")))
+            rv_agreement = "Gaia_RV_consistent" if delta <= tolerance else "Gaia_RV_discrepant"
         distance_ratios = [specdis / estimates[method][i, 1] for method in ("geo", "photogeo")]
         rows.append({**row, "follow_up_evidence": "|".join(labels),
+                     "rv_crosscheck": rv_agreement, "n_coadd_nights": int(row["COADD_NUMNIGHT"]),
                      "ranking_score_kms": max(gsr_score, robust[i]) if converging else gsr_score,
                      "gsr_minus_rv_error_kms": gsr_score, "min_bracket_speed_kms": robust[i],
                      "bj_geo_kpc": estimates["geo"][i, 1],
@@ -49,7 +56,13 @@ def choose(pool, distances, limit):
                      "bj_geo_speed_kms": speeds["geo"][i, 1],
                      "bj_photogeo_speed_kms": speeds["photogeo"][i, 1],
                      "specdis_over_bj_geo": distance_ratios[0], "specdis_over_bj_photogeo": distance_ratios[1]})
-    return sorted(rows, key=lambda r: r["ranking_score_kms"], reverse=True)[:limit]
+    def rank(record):
+        crosscheck = record["rv_crosscheck"]
+        return (crosscheck == "Gaia_RV_consistent", crosscheck != "Gaia_RV_discrepant",
+                record["n_coadd_nights"] > 1 if crosscheck != "Gaia_RV_consistent" else False,
+                record["ranking_score_kms"])
+
+    return sorted(rows, key=rank, reverse=True)[:limit]
 
 
 def main():
