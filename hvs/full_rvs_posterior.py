@@ -215,9 +215,9 @@ def do_one(row, photo, bj, zpt, models, n, rv_audit, orbit_rows=None):
                                                                     "consistent_same_night"} and
                     name in {"survey_fixed", "Bailer_Jones_photogeo_fixed", "Gaia_plus_nonparallax_NN_modulus"}):
                 k = min(n, 192)
-                x, v = phase_space(np.full(k, number(row, "ra")), np.full(k, number(row, "dec")),
-                                   pm[:k, 0], pm[:k, 1], d[:k], rv[:k])
-                cross, _, _, _, failed = analyze(models["v2"], x, v, 300, 1200)
+                x, velocity_draws = phase_space(np.full(k, number(row, "ra")), np.full(k, number(row, "dec")),
+                                                pm[:k, 0], pm[:k, 1], d[:k], rv[:k])
+                cross, _, _, _, failed = analyze(models["v2"], x, velocity_draws, 300, 1200)
                 result_orbit = dict(source_id_dr3=sid, TARGETID=row["TARGETID"], production=row["production"],
                                     product_row=row["product_row"], scenario=scenario, distance_model=name,
                                     potential="Gala_v2", n_draws=k, n_failed=np.count_nonzero(failed),
@@ -266,6 +266,7 @@ def main():
     p.add_argument("--bailer-jones", type=Path, nargs="*", default=[])
     p.add_argument("--draws", type=int, default=2048)
     p.add_argument("--orbits", action="store_true")
+    p.add_argument("--reuse-associations", action="store_true")
     a = p.parse_args()
     prioritized = read_csv(a.run / "priority_candidates.csv")
     parent = read_csv(a.run / "dr4_parent_strata.csv")
@@ -288,30 +289,42 @@ def main():
         zpt.load_tables()
     except ImportError:
         zpt = None
-    association, pairs = [], []
-    for row in prioritized:
-        target = dict(row, survey=row["SURVEY"], program=row["PROGRAM"], mws_row=row["product_row"],
-                      target_ref_epoch=row["fiber_REF_EPOCH"], target_ra=row["TARGET_RA"],
-                      target_dec=row["TARGET_DEC"])
-        match, alternatives = associate(mirror, target, 1)
-        match_id = match.get("source_id")
-        # The association table retains every matched alternative, including conflicts.
-        if match["association_status"] == "unique":
-            match_id = match_id or alternatives[0]["source_id"]
-            if int(match_id) != int(row["source_id_dr3"]):
-                row["independent_assoc"] = "different_source"
+    association_path = a.run / "priority_gaia_associations.csv"
+    if a.reuse_associations and association_path.exists():
+        association = read_csv(association_path)
+        keys = ("production", "TARGETID", "mws_row")
+        by_row = {tuple(str(r[k]) for k in keys): r for r in association}
+        for row in prioritized:
+            key = tuple(str(row[k]) for k in ("production", "TARGETID", "product_row"))
+            previous = by_row.get(key)
+            if previous is None or previous["prior_source_id_dr3"] != str(row["source_id_dr3"]):
+                raise ValueError(f"Cached Gaia association does not match input {key}")
+            row["independent_assoc"] = previous["agreement_with_embedded_id"]
+    else:
+        association, pairs = [], []
+        for row in prioritized:
+            target = dict(row, survey=row["SURVEY"], program=row["PROGRAM"], mws_row=row["product_row"],
+                          target_ref_epoch=row["fiber_REF_EPOCH"], target_ra=row["TARGET_RA"],
+                          target_dec=row["TARGET_DEC"])
+            match, alternatives = associate(mirror, target, 1)
+            match_id = match.get("source_id")
+            # The association table retains every matched alternative, including conflicts.
+            if match["association_status"] == "unique":
+                match_id = match_id or alternatives[0]["source_id"]
+                if int(match_id) != int(row["source_id_dr3"]):
+                    row["independent_assoc"] = "different_source"
+                else:
+                    row["independent_assoc"] = "confirmed"
             else:
-                row["independent_assoc"] = "confirmed"
-        else:
-            row["independent_assoc"] = match["association_status"]
-        match["agreement_with_embedded_id"] = row["independent_assoc"]
-        association.append(match)
-        pairs.extend(dict(production=row["production"], product_row=row["product_row"],
-                          TARGETID=row["TARGETID"], rank=k, **candidate)
-                     for k, candidate in enumerate(alternatives, 1))
-    dump_csv(a.run / "priority_gaia_associations.csv", association)
-    dump_csv(a.run / "priority_gaia_alternatives.csv", pairs,
-             ("production", "product_row", "TARGETID", "rank", *PAIR_FIELDS))
+                row["independent_assoc"] = match["association_status"]
+            match["agreement_with_embedded_id"] = row["independent_assoc"]
+            association.append(match)
+            pairs.extend(dict(production=row["production"], product_row=row["product_row"],
+                              TARGETID=row["TARGETID"], rank=k, **candidate)
+                         for k, candidate in enumerate(alternatives, 1))
+        dump_csv(a.run / "priority_gaia_associations.csv", association)
+        dump_csv(a.run / "priority_gaia_alternatives.csv", pairs,
+                 ("production", "product_row", "TARGETID", "rank", *PAIR_FIELDS))
     bj_paths = [*a.bailer_jones]
     use = a.run / "priority_bailer_jones.csv"
     if use.exists() and use not in bj_paths:
@@ -330,6 +343,10 @@ def main():
         statuses.append(status)
         if i % 200 == 0:
             print(f"Posterior inputs processed {i}", flush=True)
+    dump_csv(a.run / "posterior_status.csv", statuses)
+    dump_csv(a.run / "posterior_kinematics.csv", output)
+    dump_csv(a.run / "dr4_sensitivity.csv", compare(output))
+    print(f"Posterior rows {len(output)} for {len(statuses)} input records", flush=True)
     if a.orbits:
         orbit_rows = []
         unique = {}
@@ -341,10 +358,6 @@ def main():
             do_one(row, photos.get(sid, {}), bj.get(sid, {}), zpt, potentials,
                    a.draws, rv_by_source, orbit_rows=orbit_rows)
         dump_csv(a.run / "priority_orbit_sensitivity.csv", orbit_rows)
-    dump_csv(a.run / "posterior_status.csv", statuses)
-    dump_csv(a.run / "posterior_kinematics.csv", output)
-    dump_csv(a.run / "dr4_sensitivity.csv", compare(output))
-    print(f"Posterior rows {len(output)} for {len(statuses)} input records", flush=True)
 
 
 if __name__ == "__main__":

@@ -24,6 +24,8 @@ The [DR1 benchmark outcomes](results/dr1-62266960/benchmark_outcomes.csv),
 [velocity intervals](results/dr1-62266960/velocity_intervals.csv) and
 [comparison figure](results/dr1-62266960/galactocentric-speed-errors.pdf)
 are also available in the repository.
+The [public full-parent DR1 snapshot](results/full-rvs-dr1-baseline/README.md)
+provides the four-branch cut flow, coverage and literature audit.
 
 The [second-round results index](results/next-round/README.md) links the
 candidate and literature tables, exposure RVs, matching audit, distance

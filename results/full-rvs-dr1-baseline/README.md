@@ -17,7 +17,12 @@ enter the public baseline through the Galactocentric radial-speed
 condition. The Bhat appendix has 53 located spectra, 41 sources
 with strict RVs in the fitted parent, and 29 sources in at least
 one branch of this run. The earlier [DR1 benchmark](../dr1-62266960/benchmark_outcomes.csv)
-retains its separate permissive spectrum-review definition.
+retains its separate permissive spectrum-review definition. Seven
+of the 18 HVS/BHB-HVS targets from that earlier queue have no branch
+entry here. Their Iron rows all report optimizer failure and
+`RVS_WARN=8`. Six still meet the nominal hot RV and S/N conditions.
+The [named input evidence](named_benchmark_input_evidence.csv) records
+the relevant fit and selection values.
 
 This snapshot is derived from released DESI DR1 and Gaia DR3
 products. Geometric coverage refers to the nominal 1.6°-radius
