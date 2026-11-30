@@ -210,6 +210,11 @@ def distances_and_dr4(run, out):
             ax.set_xticks([1,2,4,8,16],labels=["1","2","4","8","16"])
             ax.set_yticks([400,600,1000,2000,5000,10000],labels=["400","600","1,000","2,000","5,000","10,000"])
         axes[0].set_ylabel("Galactocentric speed (km/s)")
+        if points:
+            for axis, field in (("x", "distance_kpc"), ("y", "speed_gc_kms")):
+                low = min(number(row, f"{field}_p16") for row in points)
+                high = max(number(row, f"{field}_p84") for row in points)
+                getattr(axes[0], f"set_{axis}lim")(.8 * low, 1.15 * high)
         handles = [Line2D([],[],ls="none", marker=marker, color=color,label=lab)
                    for lab,color,marker in MODEL.values() if any(MODEL[r["distance_model"]][0]==lab for r in points)]
         if handles:
