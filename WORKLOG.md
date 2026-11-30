@@ -2,6 +2,10 @@
 
 ## 2026-11-30
 
+- Enlarged the markers, Arial labels and plot strokes in the 136 mm velocity
+  figure. Renamed the lower group to `DR1 candidate`. Regenerated and
+  inspected the PNG and vector PDF with the existing benchmark inputs.
+
 - Audited the 13 Bhat objects outside both screening branches. Slurm job
   62269238 confirmed that five had median arm S/N below 10. Seven other
   MWS matches missed the color and temperature entry conditions. Bhat-26
