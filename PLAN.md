@@ -2,18 +2,31 @@
 
 ## Objective
 
-Recover published DESI high-velocity stars from DESI DR1 and Gaia DR3 before
-using Gaia DR4 and newer DESI spectroscopy.
+Recover published DESI high-velocity stars with DESI DR1 and Gaia DR3. Use the
+validated pipeline as a reference for Gaia DR4 and later DESI spectroscopy.
 
 ## Milestones
 
-- [ ] Validate input catalog schemas and pin product versions.
-- [ ] Scan public DR1 before checking literature IDs.
-- [ ] Audit known objects through the catalog, astrometry, and selection stages.
-- [ ] Add class-specific distances and RV checks, then verify full recovery.
-- [ ] Validate epoch-aware matching on high-proper-motion controls.
-- [ ] Adapt to the released DR4 data model and test against DR3.
+- [x] Validate the public DR1 MWS, SpecDis and Gaia mirror contracts on NERSC.
+- [x] Scan the full public MWS VAC and retain literature coverage independently
+  of the candidate selection.
+- [x] Recover DESI-312 and DESI-HVS1 in the blind candidate scan. Locate the Bhat
+  appendix sources in DR1, including a spectrum outside the MWS VAC.
+- [x] Recover all 18 Bhat HVS and BHB-HVS candidates in the combined kinematic
+  and hot-star follow-up queue.
+- [x] Validate DR3 position propagation on a real sample and audit selected
+  literature RVs and orbits.
+- [ ] Recover the complete Bhat high-velocity selection with independent
+  hot-star spectrum and SED fits. Compare main-sequence and horizontal-branch
+  distances and evaluate the missing-distance cases.
+- [ ] Add distance-parallax-PM joint sampling, velocity uncertainties in
+  the search stage, and calibrated association scores.
+- [ ] Expand the literature benchmark to other samples with available object
+  IDs and check newer DESI stellar products.
+- [ ] Adapt to released DR4 and validate its cross-release association and
+  solution-specific astrometry.
 
-Acceptance requires an explicit status and reason for every in-scope literature
-source. Identity, independent selection, and physical reproduction are recorded
-separately. A source outside the DESI footprint has a coverage status.
+Acceptance requires a reason for every in-scope source. Catalog identity,
+prefilter admission, and reproduction of published physical results are
+independent checks. The DR4 adapter should reproduce this benchmark with DR3
+inputs before DR4 comparisons are interpreted.

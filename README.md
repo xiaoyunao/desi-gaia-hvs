@@ -1,8 +1,60 @@
 # DESI Gaia high-velocity stars
 
-Reproducible searches for high-velocity stars using DESI spectroscopy and Gaia
-astrometry. The initial benchmark uses public DESI DR1 and Gaia DR3 products.
+Search for high-velocity stars with DESI spectroscopy and Gaia astrometry. The
+first benchmark uses public DESI DR1 and Gaia DR3 and audits literature
+objects after the catalog scan.
 
-The working survey catalogs, spectra, and run outputs live on the compute
-system. This repository tracks source code, documentation, and public validation
-summaries. See [PLAN.md](PLAN.md) and [WORKLOG.md](WORKLOG.md).
+The Python modules cover the public catalog scan, hot-star prefilter, Gaia
+HEALPix lookup and epoch propagation, public spectra coverage, exposure RV
+checks, and selected orbit calculations. The [benchmark notes](docs/dr1-benchmark.md)
+document the results and scientific limits. The [DR4 migration notes](docs/dr4.md)
+record the data model checks needed for the next release.
+
+## Reproduce the benchmark
+
+The public input files on NERSC are the DR1 MWS Iron v1.0 combined VAC, the
+SpecDis v2.1 VAC, and the Cosmology Data Repository Gaia DR3 NESTED HEALPix
+mirror. The two Slurm scripts resolve the public paths by default. Set
+`DESI_DR1_VAC`, `GAIA_DR3_HEALPIX` or `HVS_PYTHON` to use a different
+installation with the same schemas. Python 3.10 or newer is required.
+`requirements.txt` lists dependencies. NERSC scan and matching jobs used
+DESI's 20260910-3.1.0 environment, while the orbit job used Gala 1.9.1.
+
+From a local checkout with Beautiful Soup installed, stream the reference list
+to the compute system. Substitute your Perlmutter SSH destination and project
+path.
+
+```bash
+python3 scripts/literature.py | ssh USER@perlmutter.nersc.gov \
+  'cd PROJECT && mkdir -p data && cat > data/literature.csv'
+```
+
+From the project directory on Perlmutter, submit the catalog scan and the
+coverage audit. All science programs run on compute nodes.
+
+```bash
+mkdir -p results logs
+scan_job=$(sbatch --parsable scripts/dr1.slurm --benchmark data/literature.csv)
+recovery_job=$(sbatch --parsable --dependency=afterok:"$scan_job" \
+  scripts/recovery.slurm --scan "results/dr1-$scan_job" --benchmark data/literature.csv)
+HVS_ORBIT_PYTHON=/path/to/python-with-gala sbatch --dependency=afterok:"$recovery_job" \
+  scripts/orbits.slurm "results/dr1-$scan_job"
+```
+
+Additional compute entry points are available with
+`python -m hvs.hot --help`, `python -m hvs.match_controls --help`,
+`python -m hvs.epochs --help`, `python -m hvs.coverage --help` and
+`python -m hvs.compare --help`. Logs are in `logs/` and run products in
+`results/`. The survey catalogs, spectra, and temporary data stay on the
+compute system. Version control contains code, documentation, and aggregate
+public benchmark results.
+
+See [PLAN.md](PLAN.md) and [WORKLOG.md](WORKLOG.md) for project continuity.
+
+## Data citations
+
+The public inputs are from [DESI DR1](https://data.desi.lbl.gov/doc/releases/dr1/),
+the [DR1 stellar VAC](https://data.desi.lbl.gov/doc/releases/dr1/vac/mws/),
+[SpecDis](https://data.desi.lbl.gov/doc/releases/dr1/vac/mws-specdis/), and
+[Gaia DR3](https://www.cosmos.esa.int/web/gaia/dr3).
+See the [DESI data license and standard acknowledgments](https://data.desi.lbl.gov/doc/acknowledgments/).

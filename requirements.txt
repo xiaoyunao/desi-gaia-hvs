@@ -1,0 +1,8 @@
+astropy>=6
+beautifulsoup4>=4.12
+fitsio>=1.2
+gala>=1.9
+healpy>=1.16
+matplotlib>=3.6
+numpy>=1.24
+scipy>=1.11

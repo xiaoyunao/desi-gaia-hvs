@@ -2,10 +2,28 @@
 
 ## 2026-11-30
 
-- Initialized a public-data benchmark project. Recovered the GPT Pro
-  discussion. The three referenced attachments were absent from their supplied
-  local paths.
-- Verified SSH access to Perlmutter and the public Gaia DR3 HEALPix and DESI DR1
-  VAC mounts. Created the scratch project directory and submitted a FITS schema
-  audit via Slurm.
-- Next step is the public-catalog scan and literature recovery audit.
+- Read the GPT Pro discussion and backed up the three restored handoff
+  files in the project's ignored local reference folder.
+- Initialized the local repository and created the public GitHub remote.
+  Verified NERSC SSH and created the scratch project directory.
+- Audited real FITS schemas with Slurm. Used DESI DR1 MWS Iron v1.0,
+  SpecDis v2.1 and the NERSC Gaia DR3 mirror. Confirmed a public DR4
+  mirror was not available at the tested path.
+- Implemented the catalog scan, literature recovery, Gaia mirror
+  association and epoch checks, coadd coverage rescue, exposure RV audit,
+  hot-star prefilter, and orbit pilot in `hvs/` and `scripts/`.
+- Scan 62266960 processed 6,372,607 coadds. Recovery 62267005 located
+  DESI-312 and DESI-HVS1 in the blind selection. Spatial job 62267530
+  recovered the public spectrum of Bhat-26 outside the MWS VAC.
+- Control job 62267213 reduced median target residuals from 20.9 to
+  0.083 mas. The local motion fixture selected the correct source across
+  RA zero and a HEALPix boundary. Tests and Slurm scripts passed syntax checks.
+- RV job 62267476 and orbit job 62267212 completed. The 512-draw pilot
+  showed sensitivity to the distance product and adopted potential.
+- The photometry-only hot-star prefilter and kinematic scan recovered 17 of
+  18 Bhat HVS/BHB-HVS objects. Job 62267646 added the RVS temperature entry
+  and recovered 18 of 18 in the combined follow-up queue. Backed up the
+  literature table, diagnostics and orbit draw results locally.
+- Next work is independent hot-star atmosphere and SED fitting and the
+  DR4 release audit. See `docs/dr1-benchmark.md` for the first run's scope
+  and `PLAN.md` for remaining milestones.
