@@ -2,6 +2,14 @@
 
 ## 2026-11-30
 
+- Clarified the Bhat benchmark: 53 spectra located, 10 objects admitted by
+  the generic kinematic cuts, and 40 admitted by the combined queue. All 18
+  HVS/BHB-HVS objects enter the combined queue. Their independent hot-star
+  distance and classification fits are still pending.
+- Ran Slurm job 62268552 to select 12 speed-branch examples outside the
+  benchmark. Rendered and inspected the standalone comparison plot with
+  `python3 -m hvs.velocity_plot` and backed up the image and example table.
+
 - Read the GPT Pro discussion and backed up the three restored handoff
   files in the project's ignored local reference folder.
 - Initialized the local repository and created the public GitHub remote.

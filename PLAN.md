@@ -12,8 +12,8 @@ validated pipeline as a reference for Gaia DR4 and later DESI spectroscopy.
   of the candidate selection.
 - [x] Recover DESI-312 and DESI-HVS1 in the blind candidate scan. Locate the Bhat
   appendix sources in DR1, including a spectrum outside the MWS VAC.
-- [x] Recover all 18 Bhat HVS and BHB-HVS candidates in the combined kinematic
-  and hot-star follow-up queue.
+- [x] Verify that all 18 Bhat HVS and BHB-HVS candidates enter the combined
+  kinematic and hot-star follow-up queue.
 - [x] Validate DR3 position propagation on a real sample and audit selected
   literature RVs and orbits.
 - [ ] Recover the complete Bhat high-velocity selection with independent

@@ -65,6 +65,18 @@ distance is used. When both published distance and RV are supplied for the
 reported central values. The Bhat masses, spectral fits, and evolutionary
 classification remain to be reproduced independently.
 
+Across all 53 objects in the Bhat appendix, 10 entered the generic kinematic
+queue and 40 entered the combined queue. The appendix also contains 27 runaway
+candidates and eight objects below the zero-age main sequence. The 53-object
+spectroscopic coverage count records the ability to locate the input spectrum.
+
+The standalone velocity figure groups the comparison points by study and adds
+a strip of this scan's follow-up examples outside the benchmark. The strip
+uses SpecDis speeds only. It draws up to two objects in each 100 km/s bin
+between 400 and 1000 km/s, using the smallest formal fractional distance errors
+after the stellar, RVS warning, and Gaia RUWE checks. These are examples for
+follow-up and may overlap other published samples.
+
 The M13 distance-conflict control entered with a SpecDis distance of
 40.36 kpc and a nominal speed of 614 km/s. Its published association with
 M13 is a control for false positives produced by applying a distance
