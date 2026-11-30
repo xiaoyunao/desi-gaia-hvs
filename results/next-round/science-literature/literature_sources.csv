@@ -1,0 +1,27 @@
+reference,reference_url,table,gaia_release,checked_rows,expected_rows,coverage
+Li 2021,https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/ApJS/252/3/hivelscs,J/ApJS/252/3/hivelscs,DR2,591,591,complete
+Li and Huang 2023,https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/AJ/166/12/table2,J/AJ/166/12/table2,DR3,52,52,complete
+Li and Huang 2023,https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/AJ/166/12/table3,J/AJ/166/12/table3,DR3,8,8,complete
+Li and Huang 2023,https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/AJ/166/12/table4,J/AJ/166/12/table4,DR3,15,15,complete
+Li and Huang 2023,https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/AJ/166/12/table5,J/AJ/166/12/table5,DR3,88,88,complete
+Liao 2024,https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/AJ/167/76/table6,J/AJ/167/76/table6,DR3,519,519,complete
+Marchetti 2019,https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/MNRAS/490/157/table2,J/MNRAS/490/157/table2,DR2,20,20,complete
+Marchetti 2019,https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/MNRAS/490/157/tablec1,J/MNRAS/490/157/tablec1,DR2,105,105,complete
+Marchetti 2019,https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/MNRAS/490/157/tabled1,J/MNRAS/490/157/tabled1,DR2,20,20,complete
+Marchetti 2019,https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/MNRAS/490/157/tablee1,J/MNRAS/490/157/tablee1,DR2,20,20,complete
+Katz 2025,https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/A+A/704/A294/tablea1,J/A+A/704/A294/tablea1,DR3,169,169,complete
+Katz 2025,https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/A+A/704/A294/tableb1,J/A+A/704/A294/tableb1,DR3,51,51,complete
+Bhat 2026,https://arxiv.org/html/2608.30063v1,A4.T4.4,DR3,53,53,complete
+El-Badry 2026,https://arxiv.org/html/2606.11293,A2.T4.20,DR3,92,92,complete
+Scholz 2024,https://arxiv.org/html/2402.10714,S3.T2.2,DR3,72,72,complete
+"Fu, Huang and Zhang 2025",https://content.cld.iop.org/journals/0004-637X/994/2/148/revision1/apjae0c09t2_mrt.txt,Table 2,DR3,165,165,complete
+Marchetti 2022,https://arxiv.org/html/2206.06962,Sec. 4 named sources,DR3,3,2,complete_for_two_named_candidates_plus_one_rejected_example
+Cavieres 2026a,https://arxiv.org/html/2601.19866v2,named target,DR3,1,1,complete
+Deng 2026,https://arxiv.org/html/2604.21646,named target,DR3,1,1,complete
+Cavieres 2026b,https://arxiv.org/html/2611.02409,named target,DR3,1,1,complete
+Sun et al. 2025,https://doi.org/10.3847/1538-4357/adcebe,Table 2 sample,DR3 positions,5,125,partial; IOP ASCII and HTML both show preview rows
+Sun et al. 2025,https://doi.org/10.3847/1538-4357/adcebe,apjadcebet3,DR3 J2016.0 positions,4,4,complete_named_new_HVS
+Sun et al. 2025,https://doi.org/10.3847/1538-4357/adcebe,apjadcebet4,DR3 J2016.0 positions,4,4,complete_named_new_HVS
+Sun et al. 2025,https://doi.org/10.3847/1538-4357/adcebe,apjadcebet5,DR3 J2016.0 positions,2,2,complete_named_new_HVS
+Verberne et al. 2025,https://arxiv.org/html/2506.19570,paper,DR3,0,,no individual claimed GC HVS in paper
+Zhang et al. 2026,https://arxiv.org/html/2603.14678,paper,DR3,0,,reconsidered population; complete identity table not checked

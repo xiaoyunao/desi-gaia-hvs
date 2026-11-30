@@ -1,0 +1,1 @@
+mws_row,TARGETID,TARGET_RA,TARGET_DEC,REF_CAT,REF_ID,PRIMARY,SURVEY,PROGRAM,VRAD,VRAD_ERR,RVS_WARN,RR_SPECTYPE,FEH,TEFF,LOGG,SN_R,source_id,ref_epoch,ra,dec,pmra,pmdec,parallax,ruwe,pmra_error,pmdec_error,pmra_pmdec_corr,distance_kpc,distance_error_kpc,distance_status,speed_gc_kms,radial_gc_kms,rv_gsr_kms,speed_branch,gc_branch,gsr_branch,selected,selection_status

@@ -1,0 +1,375 @@
+{
+  "gala_version": "1.9.1",
+  "draws": 512,
+  "seed": 1600,
+  "window_myr": 500,
+  "step_myr": 0.25,
+  "results": [
+    {
+      "label": "DESI-312",
+      "distance_model": "SpecDis-v2.1",
+      "potential": "v2",
+      "distance_kpc": 4.7676002201512695,
+      "distance_sigma_kpc": 0.8294470766450738,
+      "distance_minus_plus_kpc": null,
+      "speed_gc_kms_p16_50_84": [
+        247.02190216388826,
+        308.76083423717125,
+        385.03181679769864
+      ],
+      "escape_kms_p16_50_84": [
+        570.6928947538994,
+        572.1183275257895,
+        572.5072602242619
+      ],
+      "p_unbound": 0.0,
+      "first_crossing_kpc_p16_50_84": [
+        0.18285315570947433,
+        0.6957147462463911,
+        1.469493424871322
+      ],
+      "first_crossing_myr_p16_50_84": [
+        116.9068236878803,
+        175.7760935004855,
+        303.28932894467994
+      ],
+      "p_first_crossing_within_1kpc_bounds": [
+        0.587890625,
+        0.587890625
+      ],
+      "no_crossing": 49,
+      "integration_failures": 0,
+      "max_relative_energy_drift": 8.143792910656296e-08
+    },
+    {
+      "label": "DESI-312",
+      "distance_model": "SpecDis-v2.1",
+      "potential": "v1",
+      "distance_kpc": 4.7676002201512695,
+      "distance_sigma_kpc": 0.8294470766450738,
+      "distance_minus_plus_kpc": null,
+      "speed_gc_kms_p16_50_84": [
+        247.02190216388826,
+        308.76083423717125,
+        385.03181679769864
+      ],
+      "escape_kms_p16_50_84": [
+        573.340313529166,
+        574.8207246129149,
+        575.2059729210191
+      ],
+      "p_unbound": 0.0,
+      "first_crossing_kpc_p16_50_84": [
+        0.2805996792946506,
+        1.052292699199159,
+        2.2673442656494505
+      ],
+      "first_crossing_myr_p16_50_84": [
+        111.35183381972097,
+        168.39081589502848,
+        294.15975055673186
+      ],
+      "p_first_crossing_within_1kpc_bounds": [
+        0.43359375,
+        0.43359375
+      ],
+      "no_crossing": 40,
+      "integration_failures": 0,
+      "max_relative_energy_drift": 1.201172740065633e-07
+    },
+    {
+      "label": "DESI-312",
+      "distance_model": "Cavieres-v2-Table2-SpecDis",
+      "potential": "v2",
+      "distance_kpc": 4.78,
+      "distance_sigma_kpc": 0.83,
+      "distance_minus_plus_kpc": null,
+      "speed_gc_kms_p16_50_84": [
+        247.86257344156678,
+        313.5252684430136,
+        384.4813694546901
+      ],
+      "escape_kms_p16_50_84": [
+        570.6913414659614,
+        572.1266055851504,
+        572.4908560439869
+      ],
+      "p_unbound": 0.0,
+      "first_crossing_kpc_p16_50_84": [
+        0.19019602003500466,
+        0.7677085912768613,
+        1.4869326324761845
+      ],
+      "first_crossing_myr_p16_50_84": [
+        117.28027140879935,
+        183.6328946369435,
+        302.5156887344059
+      ],
+      "p_first_crossing_within_1kpc_bounds": [
+        0.580078125,
+        0.580078125
+      ],
+      "no_crossing": 49,
+      "integration_failures": 0,
+      "max_relative_energy_drift": 1.220326624344696e-07
+    },
+    {
+      "label": "DESI-312",
+      "distance_model": "Cavieres-v2-Table2-SpecDis",
+      "potential": "v1",
+      "distance_kpc": 4.78,
+      "distance_sigma_kpc": 0.83,
+      "distance_minus_plus_kpc": null,
+      "speed_gc_kms_p16_50_84": [
+        247.86257344156678,
+        313.5252684430136,
+        384.4813694546901
+      ],
+      "escape_kms_p16_50_84": [
+        573.3762586188186,
+        574.8255581875726,
+        575.1944015729667
+      ],
+      "p_unbound": 0.0,
+      "first_crossing_kpc_p16_50_84": [
+        0.2897891941802158,
+        1.1409611647571651,
+        2.2362364636882983
+      ],
+      "first_crossing_myr_p16_50_84": [
+        111.80022877504858,
+        174.1370809658609,
+        287.9819002695763
+      ],
+      "p_first_crossing_within_1kpc_bounds": [
+        0.404296875,
+        0.404296875
+      ],
+      "no_crossing": 45,
+      "integration_failures": 0,
+      "max_relative_energy_drift": 1.1049381437637709e-07
+    },
+    {
+      "label": "DESI-312",
+      "distance_model": "Cavieres-v2-Table4-MIST-SED",
+      "potential": "v2",
+      "distance_kpc": 3.27,
+      "distance_sigma_kpc": null,
+      "distance_minus_plus_kpc": [
+        0.4,
+        0.49
+      ],
+      "speed_gc_kms_p16_50_84": [
+        169.31872684926205,
+        196.17514897151227,
+        230.69585557638527
+      ],
+      "escape_kms_p16_50_84": [
+        570.7687215851089,
+        571.656650144451,
+        572.3028820730564
+      ],
+      "p_unbound": 0.0,
+      "first_crossing_kpc_p16_50_84": [
+        0.15727546730778288,
+        0.41903474385423123,
+        0.6942435702805542
+      ],
+      "first_crossing_myr_p16_50_84": [
+        75.25477418191768,
+        87.67875521672502,
+        107.98482177467783
+      ],
+      "p_first_crossing_within_1kpc_bounds": [
+        0.98828125,
+        0.98828125
+      ],
+      "no_crossing": 0,
+      "integration_failures": 0,
+      "max_relative_energy_drift": 1.04517600525312e-07
+    },
+    {
+      "label": "DESI-312",
+      "distance_model": "Cavieres-v2-Table4-MIST-SED",
+      "potential": "v1",
+      "distance_kpc": 3.27,
+      "distance_sigma_kpc": null,
+      "distance_minus_plus_kpc": [
+        0.4,
+        0.49
+      ],
+      "speed_gc_kms_p16_50_84": [
+        169.31872684926205,
+        196.17514897151227,
+        230.69585557638527
+      ],
+      "escape_kms_p16_50_84": [
+        573.2739751253293,
+        574.2403184705524,
+        574.9608645367802
+      ],
+      "p_unbound": 0.0,
+      "first_crossing_kpc_p16_50_84": [
+        0.10573325177276625,
+        0.344872857329028,
+        0.6247523485995173
+      ],
+      "first_crossing_myr_p16_50_84": [
+        71.86090805559645,
+        83.58226035880014,
+        102.73423998480679
+      ],
+      "p_first_crossing_within_1kpc_bounds": [
+        0.990234375,
+        0.990234375
+      ],
+      "no_crossing": 0,
+      "integration_failures": 0,
+      "max_relative_energy_drift": 1.0237902680591565e-07
+    },
+    {
+      "label": "DESI-HVS1",
+      "distance_model": "SpecDis-v2.1",
+      "potential": "v2",
+      "distance_kpc": 2.7118445057938625,
+      "distance_sigma_kpc": 0.45425652211338596,
+      "distance_minus_plus_kpc": null,
+      "speed_gc_kms_p16_50_84": [
+        344.85473894968675,
+        398.5503589178883,
+        446.4291856016495
+      ],
+      "escape_kms_p16_50_84": [
+        559.8869957971748,
+        560.3875828521434,
+        560.6842404208768
+      ],
+      "p_unbound": 0.00390625,
+      "first_crossing_kpc_p16_50_84": [
+        0.7243637765947877,
+        1.0509575661480546,
+        1.6026592311329229
+      ],
+      "first_crossing_myr_p16_50_84": [
+        14.812849903547171,
+        15.822428855091923,
+        17.542155634287887
+      ],
+      "p_first_crossing_within_1kpc_bounds": [
+        0.435546875,
+        0.435546875
+      ],
+      "no_crossing": 0,
+      "integration_failures": 0,
+      "max_relative_energy_drift": 5.782405052699813e-09
+    },
+    {
+      "label": "DESI-HVS1",
+      "distance_model": "SpecDis-v2.1",
+      "potential": "v1",
+      "distance_kpc": 2.7118445057938625,
+      "distance_sigma_kpc": 0.45425652211338596,
+      "distance_minus_plus_kpc": null,
+      "speed_gc_kms_p16_50_84": [
+        344.85473894968675,
+        398.5503589178883,
+        446.4291856016495
+      ],
+      "escape_kms_p16_50_84": [
+        562.0392268864153,
+        562.5397621014133,
+        562.8308461973305
+      ],
+      "p_unbound": 0.00390625,
+      "first_crossing_kpc_p16_50_84": [
+        0.6847882129013175,
+        1.0242883670512415,
+        1.5642837972489705
+      ],
+      "first_crossing_myr_p16_50_84": [
+        14.556099878095885,
+        15.52864444314758,
+        17.217704676945214
+      ],
+      "p_first_crossing_within_1kpc_bounds": [
+        0.474609375,
+        0.474609375
+      ],
+      "no_crossing": 0,
+      "integration_failures": 0,
+      "max_relative_energy_drift": 1.7034991306599047e-08
+    },
+    {
+      "label": "DESI-HVS1",
+      "distance_model": "published-distance",
+      "potential": "v2",
+      "distance_kpc": 3.77,
+      "distance_sigma_kpc": 0.375,
+      "distance_minus_plus_kpc": null,
+      "speed_gc_kms_p16_50_84": [
+        476.1231486023827,
+        523.6187396606094,
+        572.4862085269772
+      ],
+      "escape_kms_p16_50_84": [
+        557.6403028357946,
+        558.6383015548483,
+        559.4667903656668
+      ],
+      "p_unbound": 0.228515625,
+      "first_crossing_kpc_p16_50_84": [
+        0.634248562132337,
+        0.7869144156320025,
+        1.2319260028000096
+      ],
+      "first_crossing_myr_p16_50_84": [
+        13.32540103277281,
+        13.608586590526766,
+        14.270970415939027
+      ],
+      "p_first_crossing_within_1kpc_bounds": [
+        0.705078125,
+        0.705078125
+      ],
+      "no_crossing": 0,
+      "integration_failures": 0,
+      "max_relative_energy_drift": 5.616507423542717e-09
+    },
+    {
+      "label": "DESI-HVS1",
+      "distance_model": "published-distance",
+      "potential": "v1",
+      "distance_kpc": 3.77,
+      "distance_sigma_kpc": 0.375,
+      "distance_minus_plus_kpc": null,
+      "speed_gc_kms_p16_50_84": [
+        476.1231486023827,
+        523.6187396606094,
+        572.4862085269772
+      ],
+      "escape_kms_p16_50_84": [
+        559.7215007275377,
+        560.7557657946975,
+        561.6094931644902
+      ],
+      "p_unbound": 0.21875,
+      "first_crossing_kpc_p16_50_84": [
+        0.5788986564340605,
+        0.7249491545903726,
+        1.1608864368990022
+      ],
+      "first_crossing_myr_p16_50_84": [
+        13.128094036616774,
+        13.40994220000201,
+        14.044670618159257
+      ],
+      "p_first_crossing_within_1kpc_bounds": [
+        0.755859375,
+        0.755859375
+      ],
+      "no_crossing": 0,
+      "integration_failures": 0,
+      "max_relative_energy_drift": 5.9713565258212175e-09
+    }
+  ]
+}

@@ -2,6 +2,11 @@
 
 ## 2026-11-30
 
+- Published the original 12 examples, the enriched 12-row CSV, the DR1
+  benchmark outputs, and second-round tables and figures from public
+  input data. Added a results index with direct file links and validated
+  the candidate IDs and the scopes of the exported CSV files.
+
 - Verified native-pixel spectra for the shortlist and recovered a diagnostic
   B/Z-arm fit for the benchmark spectrum with a red-amplifier flag. Checked
   the row-aligned Matterhorn preliminary distance product for the tangential

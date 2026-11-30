@@ -1,0 +1,15 @@
+{
+  "counts": {
+    "mws_rows": 48,
+    "selected": 48,
+    "speed_branch": 48,
+    "gc_branch": 19,
+    "gsr_branch": 0
+  },
+  "mws": "mwsall-pix-iron.fits",
+  "specdis": "iron-yr1-v2.1.fits",
+  "speed_cut_kms": 400,
+  "radial_cut_kms": 300,
+  "row_limit": null,
+  "association_input": "gaia_associations.csv"
+}

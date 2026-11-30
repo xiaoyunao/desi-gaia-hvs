@@ -23,6 +23,10 @@ The [DR1 benchmark outcomes](results/dr1-62266960/benchmark_outcomes.csv),
 [comparison figure](results/dr1-62266960/galactocentric-speed-errors.pdf)
 are also available in the repository.
 
+The [second-round results index](results/next-round/README.md) links the
+candidate and literature tables, exposure RVs, matching audit, distance
+comparisons, orbit draws and figures based on public inputs.
+
 ## Reproduce the benchmark
 
 The public input files on NERSC are the DR1 MWS Iron v1.0 combined VAC, the
