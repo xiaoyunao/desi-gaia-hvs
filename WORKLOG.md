@@ -2,6 +2,11 @@
 
 ## 2026-11-30
 
+- Completed the Matterhorn exposure-product inventory and compared exact
+  exposure IDs between reductions. Checked the Nevis tiles, documented
+  the spectra and RVS status of the two benchmark gaps, and backed up the
+  per-source evidence and orbit draws outside the public repository.
+
 - Added a tangential selection to `hvs.science_shortlist`. The velocity
   minimum can be evaluated analytically over the line-of-sight speed and
   each Gaia distance interval. Recovered the Gaia counterparts of all 15

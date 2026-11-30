@@ -21,9 +21,11 @@ validated pipeline as a reference for Gaia DR4 and later DESI spectroscopy.
   the DR1 scan and on real Gaia DR2–DR3 high-motion controls.
 - [x] Test alternate distance and velocity models on the follow-up targets,
   including a separate MIST/SED benchmark for DESI-312.
-- [ ] Finish counting internal coadd and exposure RVS products and compare
+- [x] Count the located internal coadd and exposure products and compare
   actual exposure IDs across productions. Check the RVS gaps against the
   corresponding redshift and fibermap rows.
+- [ ] Resolve products for tile-only reductions and calibrate the RV error
+  floor by observing program and spectral type using repeated measurements.
 - [x] Rerank the DR1 review pool with alternate distances and DESI–Gaia RV
   agreement. Check the frozen sample and the follow-up shortlist against
   available formal literature lists and SIMBAD bibliography.
