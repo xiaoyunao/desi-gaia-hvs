@@ -1,0 +1,17 @@
+production,survey,program,branch_bits,branches,rows,unique_object_keys
+iron,all,all,0,,6143137,4737200
+iron,all,all,1,sixd,99802,90726
+iron,all,all,2,gsr,117185,80918
+iron,all,all,3,sixd|gsr,3182,2862
+iron,all,all,4,tangent,86,55
+iron,all,all,5,sixd|tangent,7184,6967
+iron,all,all,6,gsr|tangent,0,0
+iron,all,all,7,sixd|gsr|tangent,39,38
+iron,all,all,8,hot,1047,966
+iron,all,all,9,sixd|hot,49,43
+iron,all,all,10,gsr|hot,829,754
+iron,all,all,11,sixd|gsr|hot,62,62
+iron,all,all,12,tangent|hot,0,0
+iron,all,all,13,sixd|tangent|hot,5,5
+iron,all,all,14,gsr|tangent|hot,0,0
+iron,all,all,15,sixd|gsr|tangent|hot,0,0

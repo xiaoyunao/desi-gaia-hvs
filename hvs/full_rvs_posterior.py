@@ -24,6 +24,8 @@ SCALE_PM = SCALE_PI**3
 PI_FLOOR_MAS = 0.020
 PM_FLOOR_MASYR = 0.025
 RV_FLOOR_KMS = 1.0
+RV_GRID_LIMIT_KMS = 1500
+RV_GRID_REVIEW_MARGIN_KMS = 50
 MIRROR_COLUMNS = ("source_id", "nu_eff_used_in_astrometry", "pseudocolour",
                   "ecl_lat", "astrometric_params_solved", "non_single_star")
 DGRID = np.geomspace(0.001, 180, 8192)
@@ -157,6 +159,8 @@ def do_one(row, photo, bj, zpt, models, n, rv_audit, orbit_rows=None):
     v, ve = number(row, "VRAD"), number(row, "VRAD_ERR")
     if not (int(row["flags"]) & FLAGS["strict_rv"]) or not np.isfinite(v + ve) or ve <= 0:
         return [], dict(status, inference_status="no_strict_DESI_RV")
+    if abs(v) >= RV_GRID_LIMIT_KMS - RV_GRID_REVIEW_MARGIN_KMS:
+        return [], dict(status, inference_status="RV_fit_grid_edge_requires_line_check")
     if rv_audit.get(sid, {}).get("rv_epoch_status") == "excess_scatter":
         return [], dict(status, inference_status="systemic_RV_unresolved")
     cov = make_covariance(row)
@@ -266,14 +270,19 @@ def main():
     prioritized = read_csv(a.run / "priority_candidates.csv")
     parent = read_csv(a.run / "dr4_parent_strata.csv")
     mirror = GaiaDR3(a.gaia)
-    photos = photometry(mirror, prioritized + parent)
+    photos = {}
     photo_path = a.run / "public_gaia_calibration_columns.csv"
     if photo_path.exists():
         for record in read_csv(photo_path):
             sid = int(record.pop("source_id"))
             values = {key: int(value) if key in ("astrometric_params_solved", "non_single_star") else value
                       for key, value in record.items() if value}
-            photos.setdefault(sid, {}).update(values)
+            photos[sid] = values
+    measured = {int(r["source_id_dr3"]) for r in prioritized + parent if int(r["source_id_dr3"]) > 0}
+    missing = measured - photos.keys()
+    if missing:
+        photos.update(photometry(mirror, [r for r in prioritized + parent
+                                         if int(r["source_id_dr3"]) in missing]))
     try:
         from zero_point import zpt
         zpt.load_tables()
@@ -310,14 +319,17 @@ def main():
     bj = {int(r["source_id"]): r for path in bj_paths for r in read_csv(path)}
     rv_path = a.run / "priority_rv_summary.csv"
     rv_by_source = {int(r["source_id_dr3"]): r for r in read_csv(rv_path)} if rv_path.exists() else {}
+    print(f"Independent Gaia associations {len(association)}; astrometric calibration rows {len(photos)}", flush=True)
     potentials = milky_way_models()
     output, statuses = [], []
-    for row in prioritized + parent:
+    for i, row in enumerate(prioritized + parent, 1):
         sid = int(row["source_id_dr3"])
         measurements, status = do_one(row, photos.get(sid, {}), bj.get(sid, {}), zpt,
                                       potentials, a.draws, rv_by_source)
         output.extend(measurements)
         statuses.append(status)
+        if i % 200 == 0:
+            print(f"Posterior inputs processed {i}", flush=True)
     if a.orbits:
         orbit_rows = []
         unique = {}

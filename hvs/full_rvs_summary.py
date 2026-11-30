@@ -49,12 +49,25 @@ def staged(data, group):
     selections["strict_6d_without_gaia_rv"] = yes(data, "strict_6d") & ~yes(data, "gaia_rv")
     selections["selected_any"] = data["branch"] > 0
     selections.update({name: (data["branch"] & bit) != 0 for name, bit in BRANCHES.items()})
-    cutflow = [dict(**group, stage=tag, **counts(data, mask)) for tag, mask in selections.items()]
-    key = physical_ids(data)
-    known = key != 0
-    _, inverse = np.unique(key[known], return_inverse=True)
-    distinct = np.zeros(inverse.max() + 1 if len(inverse) else 0, dtype=np.uint8)
-    np.bitwise_or.at(distinct, inverse, data["branch"][known])
+    stage_bits = np.zeros(len(data), dtype=np.uint64)
+    rows_without_key = physical_ids(data) == 0
+    cutflow = []
+    for i, (tag, mask) in enumerate(selections.items()):
+        stage_bits[mask] |= np.uint64(1) << np.uint64(i)
+        cutflow.append(dict(**group, stage=tag, rows=np.count_nonzero(mask),
+                            rows_without_object_key=np.count_nonzero(mask & rows_without_key)))
+    for field, values in (("unique_targetids", np.maximum(data["targetid"], 0)),
+                          ("unique_gaia_dr3", np.maximum(data["source_id"], 0)),
+                          ("unique_object_keys", physical_ids(data))):
+        known = values != 0
+        ids, inverse = np.unique(values[known], return_inverse=True)
+        stages = np.zeros(len(ids), dtype=np.uint64)
+        np.bitwise_or.at(stages, inverse, stage_bits[known])
+        for i, count in enumerate(cutflow):
+            count[field] = np.count_nonzero(stages & (np.uint64(1) << np.uint64(i)))
+        if field == "unique_object_keys":
+            distinct = np.zeros(len(ids), dtype=np.uint8)
+            np.bitwise_or.at(distinct, inverse, data["branch"][known])
     row_counts = np.bincount(data["branch"], minlength=16)
     id_counts = np.bincount(distinct, minlength=16)
     intersections = [dict(**group, branch_bits=i, branches="|".join(
@@ -174,13 +187,16 @@ def merge_source_flags(views, out, recommended):
         c, x = staged(data, label)
         cuts.extend(c)
         intersections.extend(x)
-        group = np.rec.fromarrays([data["survey"], data["program"]], names=("survey", "program"))
+        surveys, survey_idx = np.unique(data["survey"], return_inverse=True)
+        programs, program_idx = np.unique(data["program"], return_inverse=True)
+        group = survey_idx * len(programs) + program_idx
         group_sort = np.argsort(group, kind="stable")
         groups, first = np.unique(group[group_sort], return_index=True)
         for code, left, right in zip(groups, first, np.r_[first[1:], len(data)], strict=True):
             subset = data[group_sort[left:right]]
-            tags = dict(production=version, survey=code["survey"].decode().strip(),
-                        program=code["program"].decode().strip())
+            i, j = divmod(code, len(programs))
+            tags = dict(production=version, survey=surveys[i].decode().strip(),
+                        program=programs[j].decode().strip())
             rowcount = counts(subset, np.ones(len(subset), dtype=bool))
             strict = counts(subset, yes(subset, "strict_rv"))
             inventory.append(dict(**tags, kind="coadd", filename=manifest["product"],
@@ -317,6 +333,12 @@ def audit_recovery(views, out, known_path, prioritized):
             if not links:
                 index[0].append(dict(row, identity="DR2_DR3_link_not_resolved"))
     baseline = {int(row["source_id"]): row for row in read_csv(known_path)}
+    for sid, record in baseline.items():
+        if sid not in index:
+            index[sid].append(dict(reference=record["label"], reference_url=record["reference"],
+                                   table="project named benchmark", row=record["label"], gaia_release="DR3",
+                                   catalog_source_id=sid, prior_status=record["category"], details="",
+                                   identity="exact_DR3_ID"))
     matched = defaultdict(list)
     parent_audit = defaultdict(list)
     ids = np.array([sid for sid in index if sid > 0], dtype=np.int64)
@@ -386,6 +408,35 @@ def audit_recovery(views, out, known_path, prioritized):
              ("source_id_dr3", "identity", *references[0].keys()))
 
 
+def recommended_union(out):
+    rows = []
+    hist = np.zeros(16,dtype=np.int64)
+    totals = defaultdict(int)
+    with np.load(out / "recommended_product_rows.npz") as selected:
+        for version in PRODUCTIONS:
+            parent = np.load(out / version / "parent.npy", mmap_mode="r")
+            chosen = parent[selected[version]]
+            hist += np.bincount(chosen["branch"], minlength=16)
+            for flag in FLAGS:
+                totals[flag] += np.count_nonzero(yes(chosen,flag))
+            totals["all_object_keys"] += len(chosen)
+            totals["positive_Gaia_DR3_ID"] += np.count_nonzero(physical_ids(chosen) > 0)
+            totals["selected_any"] += np.count_nonzero(chosen["branch"])
+            totals["strict_6d_without_gaia_rv"] += np.count_nonzero(
+                yes(chosen,"strict_6d") & ~yes(chosen,"gaia_rv"))
+            for label, bit in BRANCHES.items():
+                totals[label] += np.count_nonzero(chosen["branch"] & bit)
+            for status, label in ASSOCIATION.items():
+                totals[f"association_{label}"] += np.count_nonzero(chosen["association"]==status)
+    for stage, count in totals.items():
+        rows.append(dict(scope="preferred_coadd_per_object_key",stage=stage,unique_object_keys=count))
+    dump_csv(out / "recommended_cutflow.csv",rows)
+    dump_csv(out / "recommended_branch_intersections.csv",[
+        dict(branch_bits=i,branches="|".join(name for name, bit in BRANCHES.items() if i & bit),
+             unique_object_keys=n) for i,n in enumerate(hist)
+    ])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", required=True, type=Path)
@@ -409,6 +460,7 @@ def main():
     selections = {p: chosen[product[chosen] == i] - boundaries[i] for i, p in enumerate(views)}
     np.savez(out / "recommended_product_rows.npz", **selections)
     del data, product, chosen
+    recommended_union(out)
     priorities = merge_source_flags(views, out, selections)
     audit_recovery(views, out, args.baseline, priorities)
     representative_rows(views, selections, out)

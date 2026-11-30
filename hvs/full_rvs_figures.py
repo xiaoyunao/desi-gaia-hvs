@@ -67,6 +67,8 @@ def footprint(run, out):
         bar = fig.colorbar(image, ax=sky, orientation="horizontal", pad=0.06, shrink=.73, aspect=23)
         bar.set_label("Additional 6D sources without Gaia RV per pixel")
     sky.grid(alpha=.2)
+    ticks = np.arange(-150, 151, 30)
+    sky.set_xticks(np.radians(ticks), labels=[f"{-tick % 360}°" for tick in ticks])
     sky.legend(loc="upper left", frameon=False, fontsize=8)
     sky.set_xlabel("ICRS right ascension")
     for ax, field, text in ((mag, "g", "Gaia $G$ (mag)"), (dist, "distance_kpc", "Distance (kpc)")):
@@ -83,6 +85,8 @@ def footprint(run, out):
         ax.stairs(np.maximum(y_new, .8), edges, color=COLORS["internal"], lw=2, label="Additional")
         ax.set_yscale("log")
         ax.set(xlabel=text, ylabel="Sources / bin")
+        if field == "distance_kpc":
+            ax.set_xticks((0.1, 1, 10, 80), labels=("0.1", "1", "10", "≥64"))
         if field == "g":
             ax.set_xlim(9, 22)
             ax.legend(loc="upper left", frameon=False, fontsize=9)
@@ -125,7 +129,11 @@ def density(run, out):
             xlo, xhi = [number(row, f"r_gc_kpc_p{q}") for q in (16, 84)]
             ylo, yhi = [number(row, f"speed_gc_kms_p{q}") for q in (16, 84)]
             subset.append(dict(row, literature_plot_class=status))
-            if y > 1300 or not .21 < x < 90:
+            if not .21 < x < 90:
+                continue
+            if y > 1300:
+                ax.annotate("", (x, 1285), xytext=(x, 1195),
+                            arrowprops={"arrowstyle": "-|>", "lw": 1.15, "color": COLORS[status]})
                 continue
             ax.errorbar(x, y, xerr=[[x-xlo], [xhi-x]], yerr=[[y-ylo], [yhi-y]],
                         color=COLORS[status], fmt="D" if status == "known" else "o", ms=4.7,

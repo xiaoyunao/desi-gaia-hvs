@@ -1,0 +1,6 @@
+production,group,resolved_reference_ids,geometric_tile_overlap,geometric_overlap_unknown,spectrum_verified,strict_RVS_and_verified_spectrum,propagated_Gaia_anchor,branch_any,branch_kinematic,branch_hot
+iron,Bhat development,53,52,0,53,41,52,29,8,29
+iron,DESI-312,1,1,0,1,1,1,1,1,0
+iron,DESI-HVS1,1,1,0,1,1,1,1,1,0
+iron,External independent lists,1688,908,0,118,116,118,82,82,1
+iron,Other development controls,2,1,0,1,1,1,1,1,1

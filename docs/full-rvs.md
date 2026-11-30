@@ -53,6 +53,13 @@ their warning bits and can enter the review pool. Gaia RV availability
 and agreement are reported separately. No upper velocity limit
 enters the selection.
 
+The specific DESI RVSpecFit configurations used here have a fitted
+heliocentric RV grid ending at ±1,500 km/s. The 50 km/s neighborhood
+of that boundary is an explicit spectrum-review category. These
+rows remain in the candidate pool. The posterior triage withholds
+a systemic-velocity interpretation until an independent line check.
+The built-in edge warning is narrower. [DESI RVS methods](https://doi.org/10.1093/mnras/stae1842)
+
 The full candidate pool is keyed by reduction, survey, program,
 TARGETID and zero-based FITS row. Cross-product coadd preference sorts
 strict RV and propagated identity before product and then primary,
