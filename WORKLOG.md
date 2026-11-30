@@ -2,6 +2,15 @@
 
 ## 2026-11-30
 
+- Added a tangential selection to `hvs.science_shortlist`. The velocity
+  minimum can be evaluated analytically over the line-of-sight speed and
+  each Gaia distance interval. Recovered the Gaia counterparts of all 15
+  tangential targets, inspected existing RVs and ran posterior orbit checks
+  for three of them. Measured independent spectral-line locations and
+  retained the distinction between a fit to an existing exposure and a new
+  epoch. Scientific results and measurement tables are stored in the private
+  results directory.
+
 - Formed a large review pool with a separate GSR RV entry and retrieved
   Bailer-Jones distance brackets. Updated `hvs/science_shortlist.py` to
   rank stars with consistent independent Gaia RVs ahead of extreme but

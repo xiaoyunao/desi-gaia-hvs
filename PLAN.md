@@ -27,6 +27,9 @@ validated pipeline as a reference for Gaia DR4 and later DESI spectroscopy.
 - [x] Rerank the DR1 review pool with alternate distances and DESI–Gaia RV
   agreement. Check the frozen sample and the follow-up shortlist against
   available formal literature lists and SIMBAD bibliography.
+- [x] Pilot a velocity-floor selection without an assumed line-of-sight RV.
+  Verify the astrometric identity and compare alternative distances for its
+  short list. Apply the orbit and local escape-speed checks to priority cases.
 - [ ] Complete the still-missing publication table checks and validate
   the strongest candidates with star-type-appropriate spectroscopic models,
   interpretable distances, and independent RV epochs where available.

@@ -65,8 +65,8 @@ also require DESI coordinate uncertainties and treatment of shared Gaia inputs.
 exposure products and exports matching target measurements. Its strict RV
 count requires a finite velocity, positive error, successful fit and zero
 warnings. Report spectra, measurement rows, distinct DESI targets and
-distinct Gaia sources as separate quantities. Do not combine duplicate
-processing versions of a spectrum as independent epochs.
+distinct Gaia sources as separate quantities. Deduplicate by exposure ID
+when comparing processing versions of the same spectrum.
 
 `python -m hvs.distance_review` compares distance assumptions and computes
 velocity intervals and unbound fractions for two Gala potentials. Supply
@@ -78,6 +78,9 @@ approximate draws. `python -m hvs.science_shortlist` uses alternative distance
 estimates and a direct GSR RV branch, with priority for DESI and Gaia RV
 agreement. Its distance triage score uses three points from each distance
 interval. Use the posterior calculation for scientific interpretation.
+The optional tangential output minimizes Galactocentric speed over an
+arbitrary line-of-sight velocity and the full reported distance interval
+of each Gaia distance model at nominal proper motion.
 
 See [PLAN.md](PLAN.md) and [WORKLOG.md](WORKLOG.md) for project continuity.
 
