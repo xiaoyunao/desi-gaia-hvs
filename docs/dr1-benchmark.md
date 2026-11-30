@@ -66,9 +66,17 @@ reported central values. The Bhat masses, spectral fits, and evolutionary
 classification remain to be reproduced independently.
 
 Across all 53 objects in the Bhat appendix, 10 entered the generic kinematic
-queue and 40 entered the combined queue. The appendix also contains 27 runaway
-candidates and eight objects below the zero-age main sequence. The 53-object
-spectroscopic coverage count records the ability to locate the input spectrum.
+queue, 38 entered the hot-star prefilter, and 40 entered their union. The
+appendix also contains 27 runaway candidates and eight objects below the
+zero-age main sequence. The 53-object spectroscopic coverage count records
+the ability to locate the input spectrum.
+
+Of the 43 objects outside the kinematic queue, 40 fell below its speed cuts,
+two lacked a SpecDis match (Bhat-15 and Bhat-17), and one had no MWS row
+(Bhat-26). The hot-star prefilter admitted both objects missing SpecDis.
+Among the 13 objects outside the combined queue, seven of the MWS matches
+missed both hot-star entry conditions and five entered the hot-star parent
+sample but had a median arm S/N below 10. Bhat-26 is the remaining case.
 
 The standalone velocity figure groups the comparison points by study and adds
 a strip of this scan's follow-up examples outside the benchmark. The strip

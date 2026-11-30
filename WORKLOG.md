@@ -2,6 +2,13 @@
 
 ## 2026-11-30
 
+- Audited the 13 Bhat objects outside both screening branches. Slurm job
+  62269238 confirmed that five had median arm S/N below 10. Seven other
+  MWS matches missed the color and temperature entry conditions. Bhat-26
+  has a DR1 spectrum outside the MWS VAC.
+- Restyled the velocity figure using the Nature figure guidelines, rendered
+  the PNG and vector PDF, and retained the same plotted data.
+
 - Clarified the Bhat benchmark: 53 spectra located, 10 objects admitted by
   the generic kinematic cuts, and 40 admitted by the combined queue. All 18
   HVS/BHB-HVS objects enter the combined queue. Their independent hot-star
