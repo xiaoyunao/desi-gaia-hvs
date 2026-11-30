@@ -2,6 +2,13 @@
 
 ## 2026-11-30
 
+- Corrected the 48-target public Iron coadd audit from its native pixel RVS
+  records and verified the counts against the per-program coverage table.
+  The 48 target pairs have 49 coadds that meet the audit's strict RV criteria.
+  Documented the DR1 parent and clean six-dimensional stages. Started
+  the separate full-RVS run with the public Iron baseline and mature
+  internal products on NERSC.
+
 - Published the original 12 examples, the enriched 12-row CSV, the DR1
   benchmark outputs, and second-round tables and figures from public
   input data. Added a results index with direct file links and validated

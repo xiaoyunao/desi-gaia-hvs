@@ -5,6 +5,16 @@
 Recover published DESI high-velocity stars with DESI DR1 and Gaia DR3. Use the
 validated pipeline as a reference for Gaia DR4 and later DESI spectroscopy.
 
+## Current execution
+
+Run the full available mature stellar RVS parent against Gaia DR3. Use the
+independent public Iron baseline, validate the preferred internal reduction,
+and use earlier measurements to fill gaps. Freeze the kinematic and hot-star
+branches before joining known-source IDs. Quantify new coverage, review
+candidate distances and independent RV epochs, and run fixed-center DR4
+uncertainty scenarios. Retain internal results in the private run directory
+and the public DR1 benchmark in the public repository.
+
 ## Milestones
 
 - [x] Validate the public DR1 MWS, SpecDis and Gaia mirror contracts on NERSC.

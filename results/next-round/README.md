@@ -57,6 +57,34 @@ variants from public Gaia and the literature retain their original labels.
 Probabilities are conditional on the adopted distances, measurements and
 Galactic potentials.
 
+## DR1 coverage definitions
+
+The coadd columns in `production_coverage_by_target_dr1.csv` count native
+Iron pixel RVSpecFit rows for each `(source_id_dr3, TARGETID)` across
+survey, program and pixel products. This yields 49 measured coadds for
+48 target pairs, including one target observed in two programs. Strict
+coadds require a successful fit, `RVS_WARN = 0`, a finite RV and
+`0 < VRAD_ERR < 100 km/s`. All 49 meet these criteria. A zero requires
+an audited product with no matching row. An unmeasured count is `unknown`.
+
+The population table counts MWS VAC coadds, including repeated physical
+objects. Unique source counts use exact Gaia DR3 IDs.
+
+| Stage | Coadd rows | Unique Gaia DR3 sources |
+| --- | ---: | ---: |
+| MWS VAC | 6,372,607 | 4,920,596 |
+| Positive Gaia DR3 ID | 6,372,607 | 4,920,596 |
+| Primary and positive Gaia DR3 ID | 5,930,124 | 4,920,172 |
+| Clean primary | 3,754,960 | 3,754,215 |
+| Clean primary with 6D | 3,687,819 | 3,687,175 |
+
+Clean primary requires a finite RV and finite positive RV error,
+`RVS_WARN = 0`, Redrock `STAR`, Gaia `RUWE < 1.4`, and red-arm
+S/N ≥ 8. Clean 6D also requires two finite proper-motion components and a
+positive SpecDis distance matched on the exact TARGETID–Gaia DR3 pair.
+The intermediate single-cut counts between primary and clean are
+`unknown` in this snapshot. The VAC has 6,165,491 unique TARGETIDs.
+
 ## Sources and acknowledgments
 
 The DESI data were obtained with the Dark Energy Spectroscopic Instrument.
