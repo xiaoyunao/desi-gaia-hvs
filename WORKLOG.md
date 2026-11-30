@@ -2,6 +2,12 @@
 
 ## 2026-11-30
 
+- Verified native-pixel spectra for the shortlist and recovered a diagnostic
+  B/Z-arm fit for the benchmark spectrum with a red-amplifier flag. Checked
+  the row-aligned Matterhorn preliminary distance product for the tangential
+  shortlist and revised the follow-up priority after comparing it with the
+  public distance models. Backed up the updated figures and measurements.
+
 - Completed the Matterhorn exposure-product inventory and compared exact
   exposure IDs between reductions. Checked the Nevis tiles, documented
   the spectra and RVS status of the two benchmark gaps, and backed up the
