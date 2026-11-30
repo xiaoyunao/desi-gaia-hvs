@@ -21,7 +21,7 @@ from .velocity_plot import FIGURE_STYLE
 
 COLORS = {"iron": "#394B56", "loa": "#009E73", "matterhorn": "#0072B2", "internal": "#0072B2",
           "new": "#AA4499", "known": "#D55E00"}
-MODEL = {"survey_fixed": ("Survey distance", "#0072B2", "o"),
+MODEL = {"survey_fixed": ("Fixed survey distance", "#0072B2", "o"),
          "Bailer_Jones_geo_fixed": ("Gaia geometric", "#7A5195", "s"),
          "Bailer_Jones_photogeo_fixed": ("Gaia photogeometric", "#009E73", "D"),
          "Gaia_EDSD_1.35kpc": ("Gaia likelihood, 1.35 kpc prior", "#D55E00", "v"),
@@ -188,7 +188,7 @@ def distances_and_dr4(run, out):
            and r["cohort"] != "representative_parent" and int(r["source_id_dr3"]) in FOCUS
            and r["distance_model"] in MODEL]
     if dr3:
-        fig, axes = plt.subplots(1,3,figsize=(12,3.85),layout="constrained")
+        fig, axes = plt.subplots(1,3,figsize=(11.6,4.2),layout="constrained",sharex=True,sharey=True)
         points = []
         for sid, ax in zip(focus, axes, strict=True):
             hits = [r for r in dr3 if int(r["source_id_dr3"])==sid]
@@ -204,13 +204,17 @@ def distances_and_dr4(run, out):
                          [y-number(row,"speed_gc_kms_p16"),number(row,"speed_gc_kms_p84")-y])
                 ax.errorbar(x,y,xerr=np.array(ex)[:,None],yerr=np.array(ey)[:,None], color=color, fmt=marker,
                             lw=1.45, ms=7.0, capsize=2,label=lab)
-                ax.plot(x, number(row,"escape_v2_p50_kms"), "_", color=color, alpha=.35, ms=9)
-            ax.set(xlabel="Heliocentric distance (kpc)", title=f"Gaia DR3 …{str(sid)[-8:]}")
+                ax.plot(x, number(row,"escape_v2_p50_kms"), "_", color="#60666D", alpha=.65, ms=8)
+            ax.set(xlabel="Heliocentric distance (kpc)", title=f"Gaia DR3 …{str(sid)[-8:]}",
+                   xscale="log", yscale="log")
+            ax.set_xticks([1,2,4,8,16],labels=["1","2","4","8","16"])
+            ax.set_yticks([400,600,1000,2000,5000,10000],labels=["400","600","1,000","2,000","5,000","10,000"])
         axes[0].set_ylabel("Galactocentric speed (km/s)")
         handles = [Line2D([],[],ls="none", marker=marker, color=color,label=lab)
                    for lab,color,marker in MODEL.values() if any(MODEL[r["distance_model"]][0]==lab for r in points)]
         if handles:
-            axes[0].legend(handles=handles,frameon=False,fontsize=8,loc="best")
+            handles.append(Line2D([],[],ls="none",marker="_",color="#60666D",label="Local escape speed"))
+            fig.legend(handles=handles,frameon=False,fontsize=8,ncol=4,loc="outside lower center")
         tidy(axes)
         dump_csv(out / "04_distance_points.csv", points)
         save(fig,out,"04_distance_dependence")
