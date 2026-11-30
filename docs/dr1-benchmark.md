@@ -79,11 +79,32 @@ missed both hot-star entry conditions and five entered the hot-star parent
 sample but had a median arm S/N below 10. Bhat-26 is the remaining case.
 
 The standalone velocity figure groups the comparison points by study and adds
-a strip of this scan's follow-up examples outside the benchmark. The strip
-uses SpecDis speeds only. It draws up to two objects in each 100 km/s bin
+a SpecDis speed distribution for this scan's follow-up examples outside the
+benchmark. It uses up to two objects in each 100 km/s bin
 between 400 and 1000 km/s, using the smallest formal fractional distance errors
 after the stellar, RVS warning, and Gaia RUWE checks. These are examples for
 follow-up and may overlap other published samples.
+
+The velocity figure with error bars uses 8,192 Monte Carlo draws per object.
+Marks show the median and bars span the 16th to 84th percentiles. The two
+velocity calculations use the same Gaia proper-motion and DESI radial-velocity
+draws. Gaia proper-motion correlations and the formal DESI radial-velocity
+errors enter the sampling. SpecDis distances use a positive truncated normal
+with the catalog error. Literature distance distributions are approximated
+in log distance using the reported central value and asymmetric bounds. The
+bars are marginal intervals under fixed solar parameters and independent
+distance and proper-motion errors. Stellar models are held fixed, and
+systematic uncertainties and differences between distance models require
+separate treatment.
+
+The comparison panel uses identical scales. Bhat-11 is shown with an upward
+arrow and its full velocity interval. Right-edge arrows annotate the upper
+endpoints for horizontal bars that extend outside the common range. The
+lower panel shows Gaussian-smoothed speed distributions for the 12 DR1
+follow-up examples with a common bandwidth of 12 km/s. Each pale curve
+contributes one-twelfth of the total density. The dark curve is their
+equal-weight mixture, scaled to its peak. Shading shows the 16th–84th
+percentiles of the pooled draws.
 
 The M13 distance-conflict control entered with a SpecDis distance of
 40.36 kpc and a nominal speed of 614 km/s. Its published association with

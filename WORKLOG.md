@@ -2,6 +2,13 @@
 
 ## 2026-11-30
 
+- Propagated the distance, Gaia proper-motion and DESI radial-velocity
+  uncertainties for 52 comparison objects and 12 DR1 candidates in Slurm
+  jobs 62269970 and 62270091. Added asymmetric 16th–84th percentile bars,
+  equal axes from 0 to 1400 km/s, and overflow arrows to the comparison.
+  Replaced the candidate strip with individual and pooled velocity densities.
+  Checked the PNG, vector PDF, interval table and derived candidate draws.
+
 - Enlarged the markers, Arial labels and plot strokes in the 136 mm velocity
   figure. Renamed the lower group to `DR1 candidate`. Regenerated and
   inspected the PNG and vector PDF with the existing benchmark inputs.
