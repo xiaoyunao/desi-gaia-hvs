@@ -57,7 +57,7 @@ def read_columns(hdu, columns, rows):
     return {name: data[actual[name.casefold()]] for name in columns}
 
 
-def mws_batches(path, chunk_size, limit=None):
+def mws_batches(path, chunk_size, limit=None, *, row_selection=None):
     with fitsio.FITS(path) as catalog:
         rv, gaia = catalog["RVTAB"], catalog["GAIA"]
         count = rv.get_nrows()
@@ -65,8 +65,13 @@ def mws_batches(path, chunk_size, limit=None):
             raise ValueError("The row-aligned RVTAB and GAIA extensions have different lengths")
         if limit is not None:
             count = min(count, limit)
+        if row_selection is not None:
+            if np.any((row_selection < 0) | (row_selection >= count)):
+                raise ValueError("Association row outside the MWS catalog")
+            count = len(row_selection)
         for start in range(0, count, chunk_size):
-            rows = np.arange(start, min(start + chunk_size, count))
+            stop = min(start + chunk_size, count)
+            rows = np.arange(start, stop) if row_selection is None else row_selection[start:stop]
             yield rows, read_columns(rv, RV_COLUMNS, rows), read_columns(
                 gaia, GAIA_COLUMNS, rows
             )

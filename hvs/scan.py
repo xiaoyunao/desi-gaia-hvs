@@ -69,12 +69,42 @@ def write_rows(writer, columns, mask):
     writer.writerows(zip(*(columns[name][mask] for name in FIELDS), strict=True))
 
 
+def load_associations(path):
+    with path.open(newline="") as stream:
+        entries = list(csv.DictReader(stream))
+    associations = {int(r["mws_row"]): r for r in entries}
+    if not entries or len(associations) != len(entries):
+        raise ValueError("Expected unique MWS row keys in the association table")
+    if any(r["gaia_release"] != "Gaia DR3" or r["production"] != "iron" for r in entries):
+        raise ValueError("This DR1 SpecDis adapter requires iron and Gaia DR3 associations")
+    return associations
+
+
+def resolved_astrometry(rows, rv, gaia, associations):
+    out = {name: np.empty_like(gaia[name]) for name in GAIA_COLUMNS}
+    for i, index in enumerate(rows):
+        match = associations[index]
+        if int(match["TARGETID"]) != rv["TARGETID"][i]:
+            raise ValueError(f"Association TARGETID disagrees with MWS row {index}")
+        if match["association_status"] != "unique":
+            out["source_id"][i] = 0
+            for name in GAIA_COLUMNS[1:]:
+                out[name][i] = np.nan
+        else:
+            out["source_id"][i] = int(match["source_id"])
+            for name in GAIA_COLUMNS[1:]:
+                out[name][i] = float(match[name])
+    return out
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mws", required=True, type=Path)
     parser.add_argument("--specdis", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--benchmark", type=Path, help="CSV containing source_id")
+    parser.add_argument("--associations", type=Path,
+                        help="re-evaluate only DR1 rows in this independent Gaia DR3 association table")
     parser.add_argument("--chunk-size", type=int, default=250_000)
     parser.add_argument("--limit", type=int)
     parser.add_argument("--speed-cut", type=float, default=400)
@@ -82,6 +112,8 @@ def main():
     args = parser.parse_args()
     if args.chunk_size <= 0 or (args.limit is not None and args.limit <= 0):
         parser.error("chunk size and row limit must be positive")
+    if args.limit is not None and args.associations:
+        parser.error("association input already defines the MWS row selection")
     args.out.mkdir(parents=True, exist_ok=False)
     benchmark_ids = np.array([], dtype=np.int64)
     if args.benchmark:
@@ -90,13 +122,17 @@ def main():
                 [int(row["source_id"]) for row in csv.DictReader(stream)], dtype=np.int64
             )
     distances = SpecDis(args.specdis)
+    associations = load_associations(args.associations) if args.associations else None
+    selection = np.array(sorted(associations), dtype=np.int64) if associations else None
     counts = Counter()
     with ExitStack() as stack:
         candidates = csv.writer(stack.enter_context((args.out / "candidates.csv").open("w", newline="")))
         coverage = csv.writer(stack.enter_context((args.out / "benchmark_rows.csv").open("w", newline="")))
         candidates.writerow(FIELDS)
         coverage.writerow(FIELDS)
-        for rows, rv, gaia in mws_batches(args.mws, args.chunk_size, args.limit):
+        for rows, rv, gaia in mws_batches(args.mws, args.chunk_size, args.limit, row_selection=selection):
+            if associations is not None:
+                gaia = resolved_astrometry(rows, rv, gaia, associations)
             derived = evaluate(rv, gaia, distances, args.speed_cut, args.radial_cut)
             columns = {"mws_row": rows, **rv, **gaia, **derived}
             write_rows(candidates, columns, derived["selected"])
@@ -114,6 +150,7 @@ def main():
         "speed_cut_kms": args.speed_cut,
         "radial_cut_kms": args.radial_cut,
         "row_limit": args.limit,
+        "association_input": args.associations.name if args.associations else None,
     }
     (args.out / "scan.json").write_text(json.dumps(summary, indent=2) + "\n")
 

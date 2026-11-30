@@ -2,6 +2,24 @@
 
 ## 2026-11-30
 
+- Recovered the original 12 plot examples from the scan and its frozen
+  interval table in Slurm job 62275570. Joined the exact FITS measurement
+  rows in `hvs/review.py` and verified their source IDs, target IDs and order.
+- Added the independent association and scan input in `hvs/association.py`,
+  `hvs/gaia.py`, `hvs/catalog.py` and `hvs/scan.py`. Jobs 62275674 and 62275849
+  recovered the same Gaia identity and selection for 48 DR1 review targets.
+  Job 62275890 recovered all seven real Gaia DR2–DR3 controls with raw
+  offsets of 1.11–3.45 arcsec. Ran `python3 -m unittest discover -s tests`.
+- Compared DR1 SpecDis, Bailer-Jones distances and Gaia parallax/PM models
+  in `hvs/distance_review.py`. Recomputed the DESI-312 orbit control with
+  the published Table 4 MIST/SED distance as a separate branch. Candidate
+  identities, measurement extracts and figures are backed up outside Git.
+- Added `hvs/internal_rvs.py` and used the Slurm metadata and coadd jobs to
+  verify the internal input format and RV inventory procedure. Continue the
+  exposure and distance-product checks and record private paths in the local
+  run results. The shortlist and published candidate table checks remain
+  follow-up inputs, with independent spectrum and SED fits still needed.
+
 - Propagated the distance, Gaia proper-motion and DESI radial-velocity
   uncertainties for 52 comparison objects and 12 DR1 candidates in Slurm
   jobs 62269970 and 62270091. Added asymmetric 16th–84th percentile bars,

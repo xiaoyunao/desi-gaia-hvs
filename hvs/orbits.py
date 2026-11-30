@@ -33,8 +33,13 @@ def initial_samples(row, source, d, d_error, rng, size):
         [float(source["pmra"]), float(source["pmdec"])], cov, size=size,
         check_valid="raise",
     )
-    distance = truncnorm.rvs(-d / d_error, np.inf, loc=d, scale=d_error,
-                             size=size, random_state=rng)
+    if isinstance(d_error, tuple):
+        normal = rng.normal(size=size)
+        sigma = np.where(normal < 0, np.log(d / (d - d_error[0])), np.log((d + d_error[1]) / d))
+        distance = d * np.exp(normal * sigma / 0.994457883)
+    else:
+        distance = truncnorm.rvs(-d / d_error, np.inf, loc=d, scale=d_error,
+                                 size=size, random_state=rng)
     rv = rng.normal(float(row["rvs_rv_kms"]), float(row["rvs_rv_error_kms"]), size)
     return phase_space(
         np.full(size, float(source["ra"])), np.full(size, float(source["dec"])),
@@ -108,12 +113,16 @@ def main():
     potentials = milky_way_models()
     for row in objects:
         label = row["label"]
-        for distance_model, d, error in (
+        distances = [
             ("SpecDis-v2.1", float(row["specdis_kpc"] or "nan"),
              float(row["specdis_error_kpc"] or "nan")),
-            ("published-distance", float(row["paper_distance_kpc"]), PAPER_D_ERRORS[label]),
-        ):
-            if not (np.isfinite(d) and d > 0 and np.isfinite(error) and error > 0):
+            ("Cavieres-v2-Table2-SpecDis" if label == "DESI-312" else "published-distance",
+             float(row["paper_distance_kpc"]), PAPER_D_ERRORS[label]),
+        ]
+        if label == "DESI-312":
+            distances.append(("Cavieres-v2-Table4-MIST-SED", 3.27, (0.40, 0.49)))
+        for distance_model, d, error in distances:
+            if not (np.isfinite(d) and d > 0 and np.all(np.isfinite(error)) and np.all(np.asarray(error) > 0)):
                 continue
             x, v = initial_samples(row, sources[row["source_id"]], d, error, rng, args.samples)
             for version, potential in potentials.items():
@@ -124,7 +133,9 @@ def main():
                 f = int(np.count_nonzero(failed))
                 reports.append({
                     "label": label, "distance_model": distance_model, "potential": version,
-                    "distance_kpc": d, "distance_sigma_kpc": error,
+                    "distance_kpc": d,
+                    "distance_sigma_kpc": error if not isinstance(error, tuple) else None,
+                    "distance_minus_plus_kpc": error if isinstance(error, tuple) else None,
                     "speed_gc_kms_p16_50_84": percentiles(speed),
                     "escape_kms_p16_50_84": percentiles(escape),
                     "p_unbound": float(np.mean(speed > escape)),

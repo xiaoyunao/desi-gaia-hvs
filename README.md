@@ -49,6 +49,35 @@ Additional compute entry points are available with
 compute system. Version control contains code, documentation, and aggregate
 public benchmark results.
 
+## Review candidates
+
+`python -m hvs.review` reconstructs the frozen DR1 examples from a completed
+scan and can export a larger review pool. `python -m hvs.association` takes
+explicit target coordinates and their reference epochs and saves one row per
+target plus a separate table of all Gaia alternatives. Use
+`python -m hvs.scan --associations ...` to rescan just those DR1 measurements
+with independently associated astrometry. The association table must carry
+the original zero-based `mws_row` and DESI `TARGETID` keys. Gaia-only tangent
+plane covariance is recorded when available. A full match likelihood would
+also require DESI coordinate uncertainties and treatment of shared Gaia inputs.
+
+`python -m hvs.internal_rvs` inventories a specified collection of coadd or
+exposure products and exports matching target measurements. Its strict RV
+count requires a finite velocity, positive error, successful fit and zero
+warnings. Report spectra, measurement rows, distinct DESI targets and
+distinct Gaia sources as separate quantities. Do not combine duplicate
+processing versions of a spectrum as independent epochs.
+
+`python -m hvs.distance_review` compares distance assumptions and computes
+velocity intervals and unbound fractions for two Gala potentials. Supply
+Bailer-Jones distances in parsecs and optional distance brackets in kiloparsecs.
+With `--gaia-photometry`, install `gaiadr3-zeropoint` for the optional Lindegren
+correction and two prior-sensitivity calculations. The Bailer-Jones models
+share Gaia data and their published quantiles are represented by positive
+approximate draws. `python -m hvs.science_shortlist` ranks sources using nearby
+distance alternatives and a direct GSR RV branch. Its ranking quantity is a
+triage score and uses three distance grid points rather than velocity posteriors.
+
 See [PLAN.md](PLAN.md) and [WORKLOG.md](WORKLOG.md) for project continuity.
 
 ## Data citations

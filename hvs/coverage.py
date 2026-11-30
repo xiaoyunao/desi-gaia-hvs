@@ -15,7 +15,7 @@ from .recovery import dump_csv, read_csv
 FIBER_COLUMNS = ("TARGETID", "TARGET_RA", "TARGET_DEC", "REF_CAT", "REF_ID", "REF_EPOCH")
 FIELDS = (
     "label", "source_id", "survey", "program", "healpix", "targetid", "ref_cat",
-    "ref_id", "ref_epoch", "raw_sep_arcsec", "epoch_sep_arcsec", "rvs_rows_in_pixel",
+    "ref_id", "ref_epoch", "raw_sep_arcsec", "epoch_sep_arcsec", "position_epoch_status", "rvs_rows_in_pixel",
     "redrock_path",
 )
 
@@ -40,10 +40,14 @@ def spectra(case, source, root, mws_root):
                 epoch = float(fiber["REF_EPOCH"][index])
                 ref_cat = str(fiber["REF_CAT"][index]).strip()
                 corrected = None
+                status = "unknown_epoch"
                 if ref_cat == "G2" and epoch == 2015.5:
-                    moved, _, _ = propagate(astrometry, epoch)
-                    corrected = float(moved.separation(direction[index]).arcsec[0])
-                if min(raw[index], corrected if corrected is not None else np.inf) > 2:
+                    moved, have_pm, _ = propagate(astrometry, epoch)
+                    status = "common_epoch" if have_pm[0] else "missing_motion"
+                    if have_pm[0]:
+                        corrected = float(moved.separation(direction[index]).arcsec[0])
+                separation = corrected if corrected is not None else raw[index]
+                if separation > 2:
                     continue
                 target = int(fiber["TARGETID"][index])
                 rvs_path = (
@@ -58,7 +62,7 @@ def spectra(case, source, root, mws_root):
                 yield dict(zip(FIELDS, (
                     case["label"], case["source_id"], survey, program, pixel, target,
                     ref_cat, int(fiber["REF_ID"][index]), epoch, float(raw[index]),
-                    corrected, rvs_rows, str(path.relative_to(root)),
+                    corrected, status, rvs_rows, str(path.relative_to(root)),
                 ), strict=True))
 
 

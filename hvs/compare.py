@@ -22,7 +22,10 @@ def main():
     hot_spectrum_ids = {row["source_id"] for row in hot if row.get("hot_spectrum") == "True"}
     prefilter_ids = {row["source_id"] for row in hot if row["passes_hot_prefilter"] == "True"}
     rescue = read_csv(args.scan / "coverage_rescue.csv")
-    rescue_by_id = {row["source_id"]: row for row in rescue if row["rvs_rows_in_pixel"] == "0"}
+    rescue_by_id = {
+        row["source_id"]: row for row in rescue
+        if row["rvs_rows_in_pixel"] == "0" and row.get("position_epoch_status", "common_epoch") == "common_epoch"
+    }
     counts = {}
     outcomes = []
     for row in read_csv(args.scan / "literature_recovery.csv"):

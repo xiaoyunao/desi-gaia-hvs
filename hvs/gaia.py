@@ -65,6 +65,22 @@ def propagate(table, epoch):
     return moved, have_pm, perspective
 
 
+def position_covariance(table, row, epoch):
+    """Linearized Gaia-only position covariance in the local tangent plane (mas²)."""
+    names = ("ra", "dec", "pmra", "pmdec")
+    errors = np.array([table[f"{name}_error"][row] for name in names])
+    correlation = np.eye(4)
+    for i, first in enumerate(names):
+        for j in range(i + 1, len(names)):
+            correlation[i, j] = correlation[j, i] = table[f"{first}_{names[j]}_corr"][row]
+    if not (np.all(np.isfinite(errors) & (errors > 0)) and np.all(np.isfinite(correlation))):
+        return None
+    dt = epoch - table["ref_epoch"][row]
+    jacobian = np.column_stack((np.eye(2), np.eye(2) * dt))
+    covariance = jacobian @ (correlation * np.outer(errors, errors)) @ jacobian.T
+    return covariance if np.all(np.linalg.eigvalsh(covariance) > 0) else None
+
+
 class GaiaDR3:
     release = "Gaia DR3"
 
@@ -85,7 +101,7 @@ class GaiaDR3:
             source = read_columns(catalog["GAIAHPX"], SOURCE_COLUMNS, rows)
         return {name: values[0] for name, values in source.items()}
 
-    def candidates(self, ra, dec, epoch, radius_arcsec=1.0, pm_limit=12_000):
+    def candidates(self, ra, dec, epoch, radius_arcsec=1.0, pm_limit=12_000, *, diagnostics=False):
         """Return all local candidates after propagation within the tested envelope."""
         target = sky(ra, dec)
         # Use the HEALPix overlap query to include tiles straddling the cone.
@@ -108,12 +124,23 @@ class GaiaDR3:
             moved, have_pm, perspective = propagate(table, epoch)
             separation = target.separation(moved).arcsec
             for k in np.flatnonzero(separation <= radius_arcsec):
-                candidates.append({
+                candidate = {
                     "source_id": int(table["source_id"][k]),
                     "raw_sep_arcsec": float(raw_sep[rows[k]]),
                     "propagated_sep_arcsec": float(separation[k]),
                     "have_pm": bool(have_pm[k]),
                     "perspective": bool(perspective[k]),
                     "phot_g_mean_mag": float(table["phot_g_mean_mag"][k]),
-                })
+                }
+                if diagnostics:
+                    east, north = target.spherical_offsets_to(moved[k])
+                    covariance = position_covariance(table, k, epoch) if have_pm[k] else None
+                    candidate.update({
+                        "east_offset_mas": float(east.to_value(u.mas)),
+                        "north_offset_mas": float(north.to_value(u.mas)),
+                        "gaia_east_variance_mas2": covariance[0, 0] if covariance is not None else None,
+                        "gaia_north_variance_mas2": covariance[1, 1] if covariance is not None else None,
+                        "gaia_east_north_cov_mas2": covariance[0, 1] if covariance is not None else None,
+                    })
+                candidates.append(candidate)
         return sorted(candidates, key=lambda row: row["propagated_sep_arcsec"])

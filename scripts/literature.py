@@ -8,7 +8,7 @@ from urllib.request import urlopen
 from bs4 import BeautifulSoup
 
 BHAT = "https://arxiv.org/html/2608.30063v1"
-CAVIERES = "https://arxiv.org/abs/2601.19866"
+CAVIERES = "https://arxiv.org/html/2601.19866v2#S4.T2.4"
 DENG = "https://arxiv.org/abs/2604.21646"
 
 
@@ -59,6 +59,7 @@ def bhat_rows():
 
 def main():
     rows = [
+        # Table 2 repeats the SpecDis estimate. Table 4's MIST/SED branch is in hvs.orbits.
         ("DESI-312", 4226880901740499200, "", "bound_gc", 4.78, -172, "", CAVIERES, 0.83, 0.83),
         ("DESI-HVS1", 1323614710521141120, 39632956725136475, "hvs", 3.77, "", 523, DENG, 0.36, 0.39),
         ("M13-control", 1328057527774422144, "", "distance_conflict", "", -249, "", BHAT, "", ""),

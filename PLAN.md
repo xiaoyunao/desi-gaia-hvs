@@ -16,11 +16,22 @@ validated pipeline as a reference for Gaia DR4 and later DESI spectroscopy.
   kinematic and hot-star follow-up queue.
 - [x] Validate DR3 position propagation on a real sample and audit selected
   literature RVs and orbits.
+- [x] Recover the original 12 plot examples with measurement provenance and
+  uncertainties. Exercise the independent Gaia association adapter through
+  the DR1 scan and on real Gaia DR2–DR3 high-motion controls.
+- [x] Test alternate distance and velocity models on the follow-up targets,
+  including a separate MIST/SED benchmark for DESI-312.
+- [ ] Finish counting internal coadd and exposure RVS products and compare
+  actual exposure IDs across productions. Check the RVS gaps against the
+  corresponding redshift and fibermap rows.
+- [ ] Expand the model-aware candidate shortlist and finish primary-source
+  novelty checks for the physically strongest objects.
 - [ ] Recover the complete Bhat high-velocity selection with independent
   hot-star spectrum and SED fits. Compare main-sequence and horizontal-branch
   distances and evaluate the missing-distance cases.
-- [ ] Add distance-parallax-PM joint sampling, velocity uncertainties in
-  the search stage, and calibrated association scores.
+- [ ] Calibrate association scores and integrate joint distance and velocity
+  uncertainties into the wide search. Test catalogue density effects and
+  non-Gaia target coordinate provenance before large-scale rematching.
 - [ ] Expand the literature benchmark to other samples with available object
   IDs and check newer DESI stellar products.
 - [ ] Adapt to released DR4 and validate its cross-release association and
