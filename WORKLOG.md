@@ -2,6 +2,16 @@
 
 ## 2026-11-30
 
+- Completed the full RVS coadd scan, per-object merge, release-aware
+  literature census, exposure checks, and DR4 uncertainty scenarios.
+  Documented the narrower current Bhat recovery gate using individual
+  optimizer flags, and preserved the public Iron results and plots on
+  GitHub. Retained the full internal evidence and figures in the private
+  run workspace. Nonstellar classifications, RV-grid-edge cases and
+  distance-modulus plateaus now retain their screening evidence without
+  being interpreted as physical stellar posteriors. Independent special
+  star fits and the actual DR4 release remain the next scientific steps.
+
 - Implemented full-parent streaming, coadd preference, exposure-level
   deduplication, external literature recovery, and paired DR3/DR4 posterior
   scenarios. Validated 400 phase-space sightlines against the Astropy

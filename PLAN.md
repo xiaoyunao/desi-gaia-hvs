@@ -7,13 +7,13 @@ validated pipeline as a reference for Gaia DR4 and later DESI spectroscopy.
 
 ## Current execution
 
-Run the full available mature stellar RVS parent against Gaia DR3. Use the
-independent public Iron baseline, validate the preferred internal reduction,
-and use earlier measurements to fill gaps. Freeze the kinematic and hot-star
-branches before joining known-source IDs. Quantify new coverage, review
-candidate distances and independent RV epochs, and run fixed-center DR4
-uncertainty scenarios. Retain internal results in the private run directory
-and the public DR1 benchmark in the public repository.
+The full mature-product baseline and independent public Iron comparison
+are complete. The next science stage is to resolve stellar classification,
+distance-model disagreement and systemic RV for priority objects. Preserve
+the two named DESI benchmarks and Bhat recoveries with per-branch provenance.
+Retain the private run tables and figures, then replace the fixed-center
+sensitivity scenario with released Gaia DR4 astrometry and an epoch-aware
+cross-release association.
 
 ## Milestones
 
@@ -53,6 +53,8 @@ and the public DR1 benchmark in the public repository.
   non-Gaia target coordinate provenance before large-scale rematching.
 - [ ] Expand the literature benchmark to other samples with available object
   IDs and check newer DESI stellar products.
+- [x] Run the new full stellar coadd parent, audit native RV epochs and
+  compare DR3 and idealized DR4 precision on representative strata.
 - [ ] Adapt to released DR4 and validate its cross-release association and
   solution-specific astrometry.
 

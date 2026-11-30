@@ -112,6 +112,13 @@ survey distance is recorded in the spectrum table and excluded
 from the latter prior. Bailer-Jones geometric and photogeometric
 distances are labeled fixed-model comparisons.
 
+Objects classified outside the stellar class by Redrock retain their
+screening record and require spectrum review before a stellar posterior
+is assigned. The observed survey distance-modulus plateau at 30 is
+excluded from fixed-distance and joint-modulus inferences. Independent
+Gaia-only distance comparisons remain available for otherwise suitable
+stellar spectra.
+
 The distances for hot stars, white dwarfs and unresolved stellar
 types remain provisional. The DR4 scenario is a precision
 sensitivity check. The EDR3/DR3 and DR4 measurements share

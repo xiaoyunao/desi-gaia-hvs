@@ -26,6 +26,7 @@ PM_FLOOR_MASYR = 0.025
 RV_FLOOR_KMS = 1.0
 RV_GRID_LIMIT_KMS = 1500
 RV_GRID_REVIEW_MARGIN_KMS = 50
+NN_GRID_UPPER_MODULUS = 30.0
 MIRROR_COLUMNS = ("source_id", "nu_eff_used_in_astrometry", "pseudocolour",
                   "ecl_lat", "astrometric_params_solved", "non_single_star")
 DGRID = np.geomspace(0.001, 180, 8192)
@@ -83,6 +84,11 @@ def photometry(mirror, rows):
     return particles
 
 
+def at_nn_grid_edge(row):
+    return int(row["distance_model"]) == 2 and number(row, "dist_mod") >= NN_GRID_UPPER_MODULUS
+
+
+
 def typical_distance(row):
     d = number(row, "distance")
     if not np.isfinite(d) or d <= 0:
@@ -101,16 +107,16 @@ def typical_distance(row):
 def distance_draws(row, bj, rng, n):
     bounds = typical_distance(row)
     model = int(row["distance_model"])
-    if bounds and model != 3:
+    if bounds and model != 3 and not at_nn_grid_edge(row):
         yield "survey_fixed", log_quantile_distance(bounds, rng, n)
-    elif bounds:
+    elif bounds and model == 3:
         yield "raw_parallax_bracket_held_fixed_diagnostic", log_quantile_distance(bounds, rng, n)
     for name in ("geo", "photogeo"):
         bounds = tuple(number(bj, f"r_{q}_{name}") / 1000 for q in ("lo", "med", "hi"))
         if 0 < bounds[0] < bounds[1] < bounds[2]:
             yield f"Bailer_Jones_{name}_fixed", log_quantile_distance(bounds, rng, n)
     d = number(row, "distance")
-    if d > 0 and not bounds:
+    if d > 0 and not bounds and not at_nn_grid_edge(row):
         yield "fixed_distance_point_diagnostic", np.full(n, d)
 
 
@@ -156,6 +162,8 @@ def do_one(row, photo, bj, zpt, models, n, rv_audit, orbit_rows=None):
         "different_source", "ambiguous", "no_match", "missing_motion",
     }:
         return [], dict(status, inference_status="Gaia_identity_unresolved")
+    if row["RR_SPECTYPE"] != "STAR":
+        return [], dict(status, inference_status="Redrock_nonstellar_requires_spectrum_review")
     v, ve = number(row, "VRAD"), number(row, "VRAD_ERR")
     if not (int(row["flags"]) & FLAGS["strict_rv"]) or not np.isfinite(v + ve) or ve <= 0:
         return [], dict(status, inference_status="no_strict_DESI_RV")
@@ -179,13 +187,14 @@ def do_one(row, photo, bj, zpt, models, n, rv_audit, orbit_rows=None):
                   gaia_ref_epoch=row["ref_epoch"], gaia_g=row["phot_g_mean_mag"], branch_mask=row["branch"],
                   stratum_code=row.get("stratum_code", ""), stratum_n_objects=row.get("stratum_n_objects", ""),
                   zero_point_mas=zp, conditional_on_special_star_distance=special,
+                  survey_distance_at_grid_edge=at_nn_grid_edge(row),
                   rv_epoch_status=rv_audit.get(sid, {}).get("rv_epoch_status", "unmeasured"))
     fixed_distances = list(distance_draws(row, bj, np.random.default_rng(seed + 1), n))
     short_parent = cohort == "representative_parent"
     joint_models = [("Gaia_EDSD_1.35kpc", 2 * np.log(DGRID) - DGRID / 1.35)]
     if not short_parent:
         joint_models.append(("Gaia_EDSD_5kpc", 2 * np.log(DGRID) - DGRID / 5))
-    if int(row["distance_model"]) == 2 and not special:
+    if int(row["distance_model"]) == 2 and not special and not at_nn_grid_edge(row):
         d_mod, e_mod = (number(row, k) for k in ("dist_mod", "dist_mod_err"))
         if np.isfinite(d_mod) and 0 < e_mod < 10:
             sigma_mod = np.hypot(e_mod, 0.15)
