@@ -2,6 +2,13 @@
 
 ## 2026-11-30
 
+- Implemented full-parent streaming, coadd preference, exposure-level
+  deduplication, external literature recovery, and paired DR3/DR4 posterior
+  scenarios. Validated 400 phase-space sightlines against the Astropy
+  transform, checked covariance scaling on a real public DR1 object, and
+  completed the 2,000-row-per-product Perlmutter smoke test. Full run outputs
+  are in a separate private workspace.
+
 - Corrected the 48-target public Iron coadd audit from its native pixel RVS
   records and verified the counts against the per-program coverage table.
   The 48 target pairs have 49 coadds that meet the audit's strict RV criteria.

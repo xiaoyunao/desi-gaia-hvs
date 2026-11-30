@@ -9,6 +9,8 @@ HEALPix lookup and epoch propagation, public spectra coverage, exposure RV
 checks, and selected orbit calculations. The [benchmark notes](docs/dr1-benchmark.md)
 document the results and scientific limits. The [DR4 migration notes](docs/dr4.md)
 record the data model checks needed for the next release.
+The [full-RVS workflow](docs/full-rvs.md) describes the wider parent, four entry
+branches, selection provenance and DR4 sensitivity calculation.
 
 ## Results
 
