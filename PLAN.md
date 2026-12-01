@@ -12,6 +12,7 @@ private science handoff includes a source-level catalog, an exact-ID
 index, diagnostics and a conditional origin analysis. The public
 comparison data and method entry points are linked in the README.
 
+- Deliver a compact, private GPT review ZIP with each analysis round, alongside direct GitHub links to that round’s publicly shareable files.
 - Verify source identities and new astrometric calibrations against the
   formal DR4 data model before rebuilding the release-specific caches.
 - Prioritize independent distance and luminosity-class measurements for

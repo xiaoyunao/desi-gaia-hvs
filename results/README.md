@@ -9,6 +9,8 @@
 
 ## Maintaining this index
 
-At each milestone, push the project code, documentation, figures and small result tables as individual files. Link the actual files here so a reviewer can open the report or CSV directly from GitHub. Use a dated directory under `results/review/` for new review files. Keep original survey data and large catalogs on NERSC. For collaboration-restricted material, use the publication scope authorized for that result.
+At each milestone, push the project code, documentation, figures and small result tables as individual files. Link the actual files here so a reviewer can open the report or CSV directly from GitHub. Use a dated directory under `results/review/` for new review files. Keep original survey data and large catalogs on NERSC. Keep collaboration-internal reports, candidate identifiers, tables and figures in the private workspace until cleared for public release.
+
+At the end of each analysis round, also deliver a small, separate ZIP directly to the project owner for GPT review in an environment permitted for the material. Include the discussion note with its figures, the candidate or benchmark CSVs that support its conclusions, and a short reading guide. Include key model comparisons when they explain a change in the results. Keep raw inputs, bulk tables and redundant historical archives out of this review package. Provide its local file link in the handoff. Store any ZIP containing internal results outside the public repository history.
 
 Read Gaia and DESI identifiers as text or exact 64-bit integers.

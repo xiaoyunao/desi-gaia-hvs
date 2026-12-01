@@ -2,6 +2,11 @@
 
 ## 2026-12-01
 
+- Recorded the owner's standing handoff preference. Supply a compact GPT
+  review ZIP each round and publish the individually shareable files on
+  GitHub. Matterhorn/Loa results remain internal. Verified that the current
+  local essential ZIP contains the report, evidence and benchmark tables.
+
 - Added a durable GitHub result index and a tracked destination for future
   review files. Each release should provide the individual reports, figures,
   code and small tables with direct links. Survey inputs and bulk tables
