@@ -6,7 +6,10 @@ __pycache__/
 data/
 cache/
 logs/
-results/
+/results/*
+!/results/README.md
+!/results/review/
+!/results/dr3-public-science/
 private/
 *.fits
 *.fits.gz

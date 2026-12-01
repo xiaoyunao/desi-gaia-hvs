@@ -2,6 +2,11 @@
 
 ## 2026-12-01
 
+- Added a durable GitHub result index and a tracked destination for future
+  review files. Each release should provide the individual reports, figures,
+  code and small tables with direct links. Survey inputs and bulk tables
+  remain on NERSC. Checked the index targets against the tracked files.
+
 - Ran the science selection, independent Gaia neighbor search, exposure
   deduplication, joint distance/motion sampling, class-specific spectrum
   and SED checks and two-potential orbit integrations on Perlmutter.

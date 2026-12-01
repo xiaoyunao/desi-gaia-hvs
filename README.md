@@ -14,6 +14,8 @@ branches, selection provenance and DR4 sensitivity calculation.
 
 ## Results
 
+[Review results on GitHub](results/README.md) for direct links to the reports, figures and candidate tables.
+
 The [original entries plotted in the DR1 candidate figure](results/dr1-62266960/velocity_plot_examples.csv)
 and [fixed 12-candidate table](results/next-round/first12_candidates.csv) share
 the same source IDs, target IDs and row order. The
