@@ -7,6 +7,8 @@ validated pipeline as a reference for Gaia DR4 and later DESI spectroscopy.
 
 ## Current execution
 
+Use the public DA profile and cooling-sequence tables to select follow-up observations. Prioritize independent-night velocities for the two low-gravity stars and distinguish the competing distance scales for the third.
+
 The unified DR3 analysis has run on the preferred-source parent. The
 private science handoff includes a source-level catalog, an exact-ID
 index, diagnostics and a conditional origin analysis. The public

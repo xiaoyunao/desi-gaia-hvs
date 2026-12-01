@@ -1,5 +1,10 @@
 # Work log
 
+## 2026-12-02
+
+- Added the solar-reflex-corrected speed floor and threshold-interval solver in `hvs/velocity_limits.py`. Refit Balmer line groups in public coadds and exposures and compared hydrogen cooling-sequence distances for the three sources with informative shifts in both arms. The public evidence tables are in `results/dr3-public-science/`.
+- Verified that the minimizing RV reproduces the direct Cartesian speed in all DA draws. Keep surface gravity, possible binary RVs and cooling-grid boundaries explicit in follow-up.
+
 ## 2026-12-01
 
 - Recorded the owner's standing handoff preference. Supply a compact GPT
