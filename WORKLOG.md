@@ -2,6 +2,27 @@
 
 ## 2026-12-01
 
+- Ran the science selection, independent Gaia neighbor search, exposure
+  deduplication, joint distance/motion sampling, class-specific spectrum
+  and SED checks and two-potential orbit integrations on Perlmutter.
+  The published-source release includes the full remnant control lists
+  and the public DA velocity comparison. The internal catalog, density
+  grids, spectral review, orbit summaries and run entry scripts reside
+  in the dated private handoff. Reconciled all panel bins against their
+  parent totals. Verified integer source keys, exposure independence,
+  conditional crossing accounting and fitted-model coverage.
+- Resolved two recovery issues. A permissive hot-star spectrum route
+  was needed to retain the public benchmark when ordinary template
+  optimization flags fail. A separate transverse-velocity pass retains
+  stars without a usable ordinary RV. Both routes record the reason for
+  follow-up. Recovered nullable neighbor identifiers from the original
+  integer association product when assembling the portable index.
+- Validation used Python compilation, pytest, actual native DESI coadds,
+  both Gala potentials and a rerender of the scientific figures. The
+  next observations are independent distance constraints and repeat
+  velocities for the internal shortlist.
+
+
 - Started the unified science run from the frozen preferred rows.
   Recovered the two input documents and rebuilt the published 20-object
   remnant and 92-object search control tables from El-Badry et al. Table 2

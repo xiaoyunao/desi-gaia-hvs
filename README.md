@@ -112,3 +112,5 @@ the [DR1 stellar VAC](https://data.desi.lbl.gov/doc/releases/dr1/vac/mws/),
 [SpecDis](https://data.desi.lbl.gov/doc/releases/dr1/vac/mws-specdis/), and
 [Gaia DR3](https://www.cosmos.esa.int/web/gaia/dr3).
 See the [DESI data license and standard acknowledgments](https://data.desi.lbl.gov/doc/acknowledgments/).
+
+The [DR3 science analysis](docs/dr3-science.md) documents the full-population selection, Gaia association, radial velocities, distance models, figures and orbit outputs.

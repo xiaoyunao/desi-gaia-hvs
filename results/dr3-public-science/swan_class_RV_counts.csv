@@ -1,0 +1,11 @@
+stellar_type,dedicated_rv_status,rows
+CV_systemic_review,phase_required,232
+SN_remnant_control,remnant_special_model,2
+WD_atmosphere,DA_gravity_conditional,31590
+WD_atmosphere,E6_spectral_review,26
+WD_atmosphere,no_adopted_systemic_RV,11598
+WD_magnetic_review,Zeeman_model_required,688
+ordinary_STAR_control,E6_spectral_review,7
+ordinary_STAR_control,no_adopted_systemic_RV,7951
+other_class_review,E6_spectral_review,102
+other_class_review,no_adopted_systemic_RV,11772

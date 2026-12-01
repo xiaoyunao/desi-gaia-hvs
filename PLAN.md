@@ -7,23 +7,19 @@ validated pipeline as a reference for Gaia DR4 and later DESI spectroscopy.
 
 ## Current execution
 
-Run the unified DR3 science analysis against the existing preferred-source
-indices. The old priority sample is a regression set. Each new candidate
-requires a reason for inclusion and independently recorded identity,
-class, distance, RV, model coverage and orbit status.
+The unified DR3 analysis has run on the preferred-source parent. The
+private science handoff includes a source-level catalog, an exact-ID
+index, diagnostics and a conditional origin analysis. The public
+comparison data and method entry points are linked in the README.
 
-- Gather Gaia covariance, per-source extinction, RV, atmospheric and
-  targeting metadata. Join distance, chemistry, WD, BHB and RR Lyrae
-  products with lossless identifiers. Keep the original preferred row.
-- Evaluate alternate distance and special-star entries over the whole
-  parent. Run class-appropriate posterior calculations on the full union.
-- Check WD and remnant controls, the old probability envelopes, candidate
-  neighbours, spectra, epoch independence, and credible fast-star counts.
-- Accumulate full-sample CMD and phase-space histograms. Export exact
-  panel counts, edges, captions, candidate intervals and draw provenance.
-- Trace credible objects in two Milky Way potentials, report censored
-  crossings, and hand off the private tables and English science note.
-- Keep the previously deferred literature gaps parked.
+- Verify source identities and new astrometric calibrations against the
+  formal DR4 data model before rebuilding the release-specific caches.
+- Prioritize independent distance and luminosity-class measurements for
+  the motion-dominated shortlist and additional independent-night RVs.
+- Magnetic, composite and remnant spectra still require appropriate
+  systemic-RV or atmosphere solutions. Preserve their separate status.
+- Keep the 45 deferred literature items parked and retain the current
+  result as a versioned benchmark for the subsequent release.
 
 ## Milestones
 
