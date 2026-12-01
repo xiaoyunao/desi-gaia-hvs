@@ -7,13 +7,23 @@ validated pipeline as a reference for Gaia DR4 and later DESI spectroscopy.
 
 ## Current execution
 
-The full mature-product baseline and independent public Iron comparison
-are complete. The next science stage is to resolve stellar classification,
-distance-model disagreement and systemic RV for priority objects. Preserve
-the two named DESI benchmarks and Bhat recoveries with per-branch provenance.
-Retain the private run tables and figures, then replace the fixed-center
-sensitivity scenario with released Gaia DR4 astrometry and an epoch-aware
-cross-release association.
+Run the unified DR3 science analysis against the existing preferred-source
+indices. The old priority sample is a regression set. Each new candidate
+requires a reason for inclusion and independently recorded identity,
+class, distance, RV, model coverage and orbit status.
+
+- Gather Gaia covariance, per-source extinction, RV, atmospheric and
+  targeting metadata. Join distance, chemistry, WD, BHB and RR Lyrae
+  products with lossless identifiers. Keep the original preferred row.
+- Evaluate alternate distance and special-star entries over the whole
+  parent. Run class-appropriate posterior calculations on the full union.
+- Check WD and remnant controls, the old probability envelopes, candidate
+  neighbours, spectra, epoch independence, and credible fast-star counts.
+- Accumulate full-sample CMD and phase-space histograms. Export exact
+  panel counts, edges, captions, candidate intervals and draw provenance.
+- Trace credible objects in two Milky Way potentials, report censored
+  crossings, and hand off the private tables and English science note.
+- Keep the previously deferred literature gaps parked.
 
 ## Milestones
 

@@ -1,5 +1,18 @@
 # Work log
 
+## 2026-12-01
+
+- Started the unified science run from the frozen preferred rows.
+  Recovered the two input documents and rebuilt the published 20-object
+  remnant and 92-object search control tables from El-Badry et al. Table 2
+  and Table 4. Verified the Swan main, exposure, classification, atmosphere
+  and supplementary RV downloads against the author's archive checksums.
+- Added resumable preferred-row and Gaia per-source extinction readers.
+  Verified the sign of angular momentum on a prograde circular orbit and
+  the potential grid against direct Gala evaluations at 10,000 positions
+  (maximum fractional potential difference below 0.00008). Next join the
+  survey products and run the full selection, posterior and orbit stages.
+
 ## 2026-11-30
 
 - Completed the full RVS coadd scan, per-object merge, release-aware
