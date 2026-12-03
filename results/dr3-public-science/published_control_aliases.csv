@@ -1,0 +1,5 @@
+gaia_dr3_source_id,alias,verified_status,primary_url,primary_location,recommended_disposition
+1566990986557895040,J1313+5828,Known ELM white-dwarf binary; published systemic RV,https://arxiv.org/abs/2207.02998,"Tables 1,2; Section 3.5",Known close-binary negative control; use corrected published systemic RV
+1603554764703627520,J1436+5010,Known ELM white-dwarf binary; published systemic RV,https://arxiv.org/abs/0911.1781,"Table 2; Sections 3,4.4; exact Gaia alias in Kilic2026 Table3",Known close-binary negative control; remove gravitational redshift from published gamma exactly once
+1069326945513133952,HVS5,Known HVS Survey source; exact Gaia DR3 ID,https://arxiv.org/html/2502.00102v2,Table 1 row HVS5,Known-source recovery/stellar-class validation; not new discovery
+3799146650623432704,HVS7,Known HVS Survey source; exact Gaia DR3 ID,https://arxiv.org/html/2502.00102v2,Table 1 row HVS7; Section III,Known-source recovery/hot-distance/MW-LMC orbit validation; not new discovery

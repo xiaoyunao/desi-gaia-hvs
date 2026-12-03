@@ -2,6 +2,9 @@
 
 ## 2026-12-03
 
+- Corrected two known ELM binary velocities using published systemic measurements and the LPCODE Gaia-band tracks. Added explicit gamma conventions, source inputs, distance-only comparison and current DA statuses in `results/dr3-public-science/`. Verified the public medians with `scripts/recompute_elm.py` on the authors’ tracks. Retain the low-mass boundary on the J1436 distance.
+- Fixed the catalog orbit aggregation in `hvs/orbit_summary.py`. Regenerated summaries from the integration used for each source, preserved historical values, and checked the recomputed minima/maxima against the supplied reconciliation. The dated private handoff includes source decisions, repeat-visit RVs, class-dependent kinematics and the inputs behind the diagnostics. Next use the named controls for recovery and the private shortlist for follow-up.
+
 - Checked Gaia DR4 availability on Perlmutter after ESA's December 2 release.
   Used read-only `ls` and `find` listings over the COSMO Gaia and HATS
   directories, DESI external and target catalogs, DESI

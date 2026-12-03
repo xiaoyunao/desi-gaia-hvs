@@ -7,7 +7,7 @@ validated pipeline as a reference for Gaia DR4 and later DESI spectroscopy.
 
 ## Current execution
 
-Use the public DA profile and cooling-sequence tables to select follow-up observations. Prioritize independent-night velocities for the two low-gravity stars and distinguish the competing distance scales for the third.
+Use the two published ELM binaries as single-epoch RV contamination controls and the nearby DA as a distance control. Use the December 3 assessment for follow-up decisions. Carry competing luminosity and velocity models into subsequent comparisons.
 
 The unified DR3 analysis has run on the preferred-source parent. The
 private science handoff includes a source-level catalog, an exact-ID
