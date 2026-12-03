@@ -7,6 +7,13 @@ validated pipeline as a reference for Gaia DR4 and later DESI spectroscopy.
 
 ## Current execution
 
+Use the frozen Gaia DR3 release and the dated internal report bundle for the
+current Milky Way Working Group discussion. Keep the 6D evidence, RV-free
+speed floors, and unresolved luminosity or systemic-RV scenarios in separate
+tables. Preserve both the published total-speed comparison and the
+controlled same-observation distance substitution. The presentation figures
+can be recreated from the compact bundle using the standalone renderer.
+
 Use the frozen high-quality DR3 core for sample analysis. Track individual
 astrometric recovery sources in the dated physics ledger. Compare repeat RV,
 phase-dependent spectra and luminosity scenarios before promoting a source.

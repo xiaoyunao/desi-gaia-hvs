@@ -2,6 +2,18 @@
 
 ## 2026-12-03
 
+- Reconciled a frozen Gaia DR3 reporting cohort with its native RVS rows,
+  including separate states for spectrum coverage, successful fits and original
+  blind selection. Replayed targeted epoch-aware literature associations and
+  checked full machine-readable velocity tables. Ran luminosity, RR Lyrae,
+  APOGEE native-LSF and revised orbit calculations on the targeted evidence.
+  Added standalone report plotting and archive verification under `scripts/`.
+  The internal analysis tables, figures, model assumptions and literature
+  limitations are in the dated private handoff. Validation used an offline
+  redraw, PDF rendering, exact identifier checks and `pytest -q tests`.
+  Further work depends on independent RVs, luminosity diagnostics and a few
+  outstanding literature tables.
+
 - Indexed the existing epoch observations for the astrometric recovery queue
   and extracted native flux, uncertainty, masks and resolution for priority
   sources on Perlmutter. Ran conditional spectral, pulsation, photometric and
