@@ -7,6 +7,12 @@ validated pipeline as a reference for Gaia DR4 and later DESI spectroscopy.
 
 ## Current execution
 
+Review the source packets against the competing spectral classes and RR Lyrae
+distance calibrations. Compare the held-out halo speed distribution before
+interpreting a fast-tail excess. Retain the source-level decision sheet with
+the internal handoff and record new evidence separately for speed, escape
+probability and origin.
+
 Use the two published ELM binaries as single-epoch RV contamination controls and the nearby DA as a distance control. Use the December 3 assessment for follow-up decisions. Carry competing luminosity and velocity models into subsequent comparisons.
 
 The unified DR3 analysis has run on the preferred-source parent. The
