@@ -2,6 +2,15 @@
 
 ## 2026-12-03
 
+- Added RV-independent geometric screening and posterior replay in
+  `hvs/astrometric_rescue.py`. Decoded FITS integer nulls before object-key
+  selection in catalog, internal, summary and science-cache readers. Replayed
+  preferred and any-coadd decisions on Perlmutter, compared exact keys,
+  tested the boundary objects, and produced private catalogues, scope evidence
+  and six source packets. Validated with compilation and `pytest -q tests`.
+  Remaining science uncertainties concern systemic velocities and distance
+  calibrations. Use the private review sheets to record adjudication.
+
 - Added linear-metallicity RR Lyrae distances with calibration covariance in
   `hvs/rrl_distance.py` and independent-night constant-RV inference with a
   shared nightly error floor in `hvs/rv_nights.py`. Validated the analytic

@@ -116,3 +116,21 @@ the [DR1 stellar VAC](https://data.desi.lbl.gov/doc/releases/dr1/vac/mws/),
 See the [DESI data license and standard acknowledgments](https://data.desi.lbl.gov/doc/acknowledgments/).
 
 The [DR3 science analysis](docs/dr3-science.md) documents the full-population selection, Gaia association, radial velocities, distance models, figures and orbit outputs.
+
+### DR3 astrometric recovery
+
+The alternate-distance selection records a separate 5D prescreen bit (1024)
+using the zero-point-corrected parallax and proper motion. To evaluate that
+route on existing paired cache and selection shards, run
+`python -m hvs.astrometric_rescue SCIENCE_ROOT OUTPUT --workers 8` on a compute node.
+Each row in the shard output has a posterior for the minimum Galactocentric
+speed over all heliocentric radial velocities. The prescreen uses a two-sigma
+parallax/proper-motion envelope and a 10 km/s margin. The posterior uses a
+locally flat positive-parallax prior and the parallax–proper-motion covariance.
+Quality, association, and systemic-RV adjudication follow separately.
+
+Native FITS readers honor integer nulls declared for the Gaia source identifier.
+Unanchored observations use a negative DESI TARGETID in object-key counts.
+For older caches built with a positive null sentinel, replay key selection from
+the underlying observation rows. A preferred-only cache cannot recover rows
+already discarded during deduplication.

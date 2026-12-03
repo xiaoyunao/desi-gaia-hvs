@@ -22,15 +22,22 @@ def yes(data, flag):
     return (data["flags"] & FLAGS[flag]) != 0
 
 
+def anchor_ids(rows):
+    """Normalize the positive TNULL retained in legacy missing-coordinate rows."""
+    ids = rows["source_id"]
+    return np.where((ids == 999999) & (rows["association"] == 1), 0, ids)
+
+
 def physical_ids(rows):
     """Use a Gaia DR3 anchor when present, or exact TARGETID for unlinked rows."""
-    good = (rows["source_id"] > 0) & (rows["association"] != 6)
-    return np.where(good, rows["source_id"], -np.maximum(rows["targetid"], 0))
+    ids = anchor_ids(rows)
+    good = (ids > 0) & (rows["association"] != 6)
+    return np.where(good, ids, -np.maximum(rows["targetid"], 0))
 
 
 def counts(data, yes_rows):
     subset = data[yes_rows]
-    sid = subset["source_id"]
+    sid = anchor_ids(subset)
     target = subset["targetid"]
     key = physical_ids(subset)
     return dict(rows=len(subset), unique_targetids=len(np.unique(target[target > 0])),
@@ -40,9 +47,10 @@ def counts(data, yes_rows):
 
 
 def staged(data, group):
+    ids = anchor_ids(data)
     selections = {"all_coadds": np.ones(len(data), dtype=bool),
-                  "positive_gaia_id": data["source_id"] > 0,
-                  "primary_with_gaia": yes(data, "primary") & (data["source_id"] > 0)}
+                  "positive_gaia_id": ids > 0,
+                  "primary_with_gaia": yes(data, "primary") & (ids > 0)}
     selections.update({flag: yes(data, flag) for flag in FLAGS})
     selections.update({f"association_{name}": data["association"] == status
                        for status, name in ASSOCIATION.items()})
@@ -57,7 +65,7 @@ def staged(data, group):
         cutflow.append(dict(**group, stage=tag, rows=np.count_nonzero(mask),
                             rows_without_object_key=np.count_nonzero(mask & rows_without_key)))
     for field, values in (("unique_targetids", np.maximum(data["targetid"], 0)),
-                          ("unique_gaia_dr3", np.maximum(data["source_id"], 0)),
+                          ("unique_gaia_dr3", np.maximum(ids, 0)),
                           ("unique_object_keys", physical_ids(data))):
         known = values != 0
         ids, inverse = np.unique(values[known], return_inverse=True)

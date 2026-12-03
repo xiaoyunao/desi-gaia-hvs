@@ -7,7 +7,7 @@ from pathlib import Path
 import fitsio
 import numpy as np
 
-from .catalog import read_columns
+from .catalog import column_values, read_columns
 from .recovery import dump_csv, read_csv
 
 CORE = ("TARGETID", "VRAD", "VRAD_ERR", "RVS_WARN", "SUCCESS", "RR_SPECTYPE")
@@ -20,7 +20,7 @@ DISTANCE = ("dist_mod", "dist_mod_err", "dist_mod_src", "dist_mod_plxprior", "di
 def block(hdu, names, start, stop):
     actual = {name.casefold(): name for name in hdu.get_colnames()}
     data = hdu[[actual[name.casefold()] for name in names]][start:stop]
-    return {name: data[actual[name.casefold()]] for name in names}
+    return {name: column_values(hdu, data, actual[name.casefold()]) for name in names}
 
 
 def increment(counter, values, prefix):

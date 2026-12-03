@@ -10,10 +10,11 @@ import pandas as pd
 from zero_point import zpt
 from .science_dynamics import cartesian, observables, Potentials
 from .full_rvs import FLAGS
+from .astrometric_rescue import prescreen
 
 ZP_KEYS = ("phot_g_mean_mag","nu_eff_used_in_astrometry","pseudocolour","ecl_lat","astrometric_params_solved")
 MODELS = ("nn","spec_loa","spec_iron","spdist")
-WIDE = dict(geometry=16,spec=32,spdist=64,special=128,wd_entry=256,atypical=512)
+WIDE = dict(geometry=16,spec=32,spdist=64,special=128,wd_entry=256,atypical=512,astrometric_5d=1024)
 CONFIG={}
 INDEX={}
 
@@ -205,6 +206,8 @@ def decision(path):
     fitted=(a["flags"]&FLAGS["rv_fitted"])!=0
     usable=np.isfinite(a["pmra"]+a["pmdec"])&(ids>0)
     bits=a["branch"].astype("uint16")
+    astrometry_valid, review_5d = prescreen(a,pi)
+    bits[review_5d] |= WIDE["astrometric_5d"]
     for bit,d in [(16,dg),(32,raw_d["spec_loa"]),(32,raw_d["spec_iron"]),(64,raw_d["spdist"]),(128,dspec)]:
         flag=screen_motion(a,d,np.where(fitted|goodwd|goodrr,rv,np.nan)) & usable & (d>0)
         bits|=np.where(flag,bit,0).astype("uint16")
@@ -229,6 +232,8 @@ def decision(path):
     chem=ch.get("feh",cm); chemistry=ordinary&~guarded & (ch.get("targetid",cm,-1)==a["targetid"])
     data=dict(bits=bits,zp=zp,parallax_corrected=pi,base_d=dbase,strict=strict,
               special_d=dspec,wd_gr_kms=grav,adopt_rv=rv,adopt_erv=erv,rv_status=rvstat,
+              strong_astrometry_inputs=astrometry_valid, strict_rv_fit=ok_fit,
+              ordinary_distance_domain=ordinary & domain & ~guarded,
               stellar_class=cls,swan_spec=spec,gf_pwd=pwd,calibrated_iron_feh=np.where(chemistry,chem,np.nan),
               **term)
     for key,(d,err) in ds.items():

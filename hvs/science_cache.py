@@ -6,8 +6,9 @@ from pathlib import Path
 import fitsio
 import numpy as np
 
+from .catalog import column_values
 from .full_rvs import GAIA_FIELDS, RV_FIELDS, DIST_FIELDS
-from .full_rvs_summary import physical_ids
+from .full_rvs_summary import anchor_ids, physical_ids
 
 
 GAIA_EXTRA = """ra_error dec_error ra_dec_corr ra_parallax_corr ra_pmra_corr ra_pmdec_corr
@@ -27,7 +28,7 @@ def read(hdu, names, start, stop, take):
     columns = {n.lower(): n for n in hdu.get_colnames()}
     selected = [columns[n.lower()] for n in names if n.lower() in columns]
     data = hdu[selected][start:stop][take]
-    return {n.lower(): data[n] for n in selected}
+    return {n.lower(): column_values(hdu, data, n) for n in selected}
 
 
 def build(base, out, version, size):
@@ -54,7 +55,7 @@ def build(base, out, version, size):
             rv = read(product["RVTAB"], [*RV_FIELDS, *RV_EXTRA], start, stop, take)
             fiber = read(product["FIBERMAP"], FIBER, start, stop, take)
             p = parent[rows]
-            if not (np.array_equal(p["source_id"], data["source_id"]) and
+            if not (np.array_equal(anchor_ids(p), data["source_id"]) and
                     np.array_equal(p["targetid"], rv["targetid"]) and
                     np.array_equal(p["targetid"], fiber.pop("targetid"))):
                 raise ValueError(f"Source/target alignment differs at {start}")

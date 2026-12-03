@@ -7,11 +7,11 @@ validated pipeline as a reference for Gaia DR4 and later DESI spectroscopy.
 
 ## Current execution
 
-Review the source packets against the competing spectral classes and RR Lyrae
-distance calibrations. Compare the held-out halo speed distribution before
-interpreting a fast-tail excess. Retain the source-level decision sheet with
-the internal handoff and record new evidence separately for speed, escape
-probability and origin.
+Use the frozen high-quality DR3 core for the current analysis. Keep the
+RV-independent recovery membership, coadd LOS triggers, and distance-version
+changes in their own dated columns. Review the blue spectra and independent
+night velocities, then record identity, class, RV and origin judgments in
+the private source packets. The held-out halo model mispredicts the tail.
 
 Use the two published ELM binaries as single-epoch RV contamination controls and the nearby DA as a distance control. Use the December 3 assessment for follow-up decisions. Carry competing luminosity and velocity models into subsequent comparisons.
 

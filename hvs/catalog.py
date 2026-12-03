@@ -51,10 +51,21 @@ class SpecDis:
         return distance, error, status
 
 
+def column_values(hdu, data, name):
+    """Decode the declared integer null before using a Gaia identifier as a key."""
+    values = data[name]
+    if name.casefold() == "source_id":
+        column = hdu.get_colnames().index(name) + 1
+        null = hdu.read_header().get(f"TNULL{column}")
+        if null is not None:
+            return np.where(values == null, 0, values)
+    return values
+
+
 def read_columns(hdu, columns, rows):
     actual = {name.casefold(): name for name in hdu.get_colnames()}
     data = hdu.read(columns=[actual[name.casefold()] for name in columns], rows=rows)
-    return {name: data[actual[name.casefold()]] for name in columns}
+    return {name: column_values(hdu, data, actual[name.casefold()]) for name in columns}
 
 
 def mws_batches(path, chunk_size, limit=None, *, row_selection=None):
