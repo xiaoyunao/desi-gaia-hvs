@@ -15,6 +15,9 @@ index, diagnostics and a conditional origin analysis. The public
 comparison data and method entry points are linked in the README.
 
 - Deliver a compact, private GPT review ZIP with each analysis round, alongside direct GitHub links to that round’s publicly shareable files.
+- Gaia DR4 was released on December 2. The December 3 Perlmutter check found
+  DR3 in the existing COSMO and DESI shared catalog paths. Recheck those
+  paths for DR4 before staging a separate project copy.
 - Verify source identities and new astrometric calibrations against the
   formal DR4 data model before rebuilding the release-specific caches.
 - Prioritize independent distance and luminosity-class measurements for

@@ -1,5 +1,16 @@
 # Work log
 
+## 2026-12-03
+
+- Checked Gaia DR4 availability on Perlmutter after ESA's December 2 release.
+  Used read-only `ls` and `find` listings over the COSMO Gaia and HATS
+  directories, DESI external and target catalogs, DESI
+  MWS shared directories, and the HVS scratch workspace. The main Gaia and
+  HATS directories still top out at DR3. DESI's external Gaia path points to
+  COSMO. No DR4 copy was found in the checked locations. Other users' scratch
+  and restricted project directories remain unverified. Next check these
+  shared locations again before staging a project copy.
+
 ## 2026-12-02
 
 - Added the solar-reflex-corrected speed floor and threshold-interval solver in `hvs/velocity_limits.py`. Refit Balmer line groups in public coadds and exposures and compared hydrogen cooling-sequence distances for the three sources with informative shifts in both arms. The public evidence tables are in `results/dr3-public-science/`.
