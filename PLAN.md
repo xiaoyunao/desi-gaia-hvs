@@ -7,11 +7,13 @@ validated pipeline as a reference for Gaia DR4 and later DESI spectroscopy.
 
 ## Current execution
 
-Use the frozen high-quality DR3 core for the current analysis. Keep the
-RV-independent recovery membership, coadd LOS triggers, and distance-version
-changes in their own dated columns. Review the blue spectra and independent
-night velocities, then record identity, class, RV and origin judgments in
-the private source packets. The held-out halo model mispredicts the tail.
+Use the frozen high-quality DR3 core for sample analysis. Track individual
+astrometric recovery sources in the dated physics ledger. Compare repeat RV,
+phase-dependent spectra and luminosity scenarios before promoting a source.
+The new source packages provide exact observation keys, uncertainties, native
+resolution operators and an offline spectral replay. Priorities include
+distance-calibration checks for RR Lyrae, informative Balmer and metal-line
+coverage, and abundance calibrations for the stable core.
 
 Use the two published ELM binaries as single-epoch RV contamination controls and the nearby DA as a distance control. Use the December 3 assessment for follow-up decisions. Carry competing luminosity and velocity models into subsequent comparisons.
 

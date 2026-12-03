@@ -134,3 +134,7 @@ Unanchored observations use a negative DESI TARGETID in object-key counts.
 For older caches built with a positive null sentinel, replay key selection from
 the underlying observation rows. A preferred-only cache cannot recover rows
 already discarded during deduplication.
+
+For native pixel exports, run `python scripts/check_native_pixel_package.py
+PACKAGE_ROOT` to verify identifier precision and the wavelength, flux, error,
+mask and resolution-array alignment recorded by the package manifest.

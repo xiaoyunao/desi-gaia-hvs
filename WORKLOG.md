@@ -2,6 +2,15 @@
 
 ## 2026-12-03
 
+- Indexed the existing epoch observations for the astrometric recovery queue
+  and extracted native flux, uncertainty, masks and resolution for priority
+  sources on Perlmutter. Ran conditional spectral, pulsation, photometric and
+  orbit fits and reconciled additional public catalogue claims. Added
+  `scripts/check_native_pixel_package.py` to validate portable source
+  exports. Verified the package arrays and ran `pytest -q tests`.
+  The private report preserves external-RV and luminosity ambiguities, plus
+  the exact remaining literature coverage gaps.
+
 - Added RV-independent geometric screening and posterior replay in
   `hvs/astrometric_rescue.py`. Decoded FITS integer nulls before object-key
   selection in catalog, internal, summary and science-cache readers. Replayed
