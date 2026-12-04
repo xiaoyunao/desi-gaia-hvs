@@ -119,7 +119,7 @@ def build_density(root, path):
     pd.DataFrame(count_table).to_csv(root / "panel_counts.csv", index=False)
 
 
-def draw(axis, name, candidate, grids, counts):
+def draw(axis, name, candidate, grids):
     panel = PANELS[name]
     density = grids[f"{name}_counts"].T
     if density.any():
@@ -145,8 +145,7 @@ def draw(axis, name, candidate, grids, counts):
     axis.set_box_aspect(1)
     axis.xaxis.set_major_locator(MaxNLocator(6))
     axis.yaxis.set_major_locator(MaxNLocator(6))
-    reference = int(counts.loc[name, "reference_in_axes"])
-    handles.append(Patch(facecolor="#BBBBBB", linewidth=0, label=f"DESI reference ({reference:,})"))
+    handles.append(Patch(facecolor="#BBBBBB", linewidth=0, label="DESI reference"))
     return handles
 
 
@@ -158,14 +157,13 @@ def save(figure, root, name):
 
 def plot(root, style):
     c = candidate_data(root)
-    counts = pd.read_csv(root / "panel_counts.csv").set_index("panel")
     plots = root / "figures"
     plots.mkdir(exist_ok=True)
     with np.load(root / "density_grids.npz") as density, plt.style.context(style):
         for name in PANELS:
             fig, ax = plt.subplots(figsize=(6.4, 6.4))
             fig.subplots_adjust(left=.155, right=.96, top=.960, bottom=.235)
-            keys = draw(ax, name, c, density, counts)
+            keys = draw(ax, name, c, density)
             fig.legend(handles=keys, loc="lower center", bbox_to_anchor=(.54,.026),
                        ncol=2, columnspacing=1.6, handletextpad=.45)
             save(fig, plots, name)
@@ -173,7 +171,7 @@ def plot(root, style):
             fig, axes = plt.subplots(1, 3, figsize=(16.8, 6.2))
             fig.subplots_adjust(left=.063, right=.986, top=.955, bottom=.223, wspace=.28)
             for letter, ax, name in zip("abc", axes, names, strict=True):
-                keys = draw(ax, name, c, density, counts)
+                keys = draw(ax, name, c, density)
                 ax.text(.025,.965,letter,transform=ax.transAxes,fontweight="bold",va="top",fontsize=13,zorder=6)
                 ax.legend(handles=keys, loc="upper center", bbox_to_anchor=(.5,-.168), ncol=2,
                           fontsize=9.2, columnspacing=1.05, handletextpad=.4)

@@ -2,6 +2,10 @@
 
 ## 2026-12-04
 
+- Removed reference sample counts from the population figure legends and
+  kept the counts in the table. Regenerated and checked all eight figures
+  and rebuilt the private archive.
+
 - Built the DR3 population figure reference from the frozen preferred-source
   caches on Perlmutter. Used a stable seeded hash across eligible Gaia IDs,
   applied the cached distance and RV decisions, and evaluated the shared Gala
