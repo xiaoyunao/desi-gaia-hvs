@@ -7,6 +7,11 @@ validated pipeline as a reference for Gaia DR4 and later DESI spectroscopy.
 
 ## Current execution
 
+For the DR3 discussion, use the dedicated stellar-population and dynamical
+figures with a random preferred-source DESI reference sample. The portable
+densities and marker tables recreate the six square panels without the
+Perlmutter reference catalogue. Use the same Iron calibration in both samples.
+
 Use the frozen Gaia DR3 release and the dated internal report bundle for the
 current Milky Way Working Group discussion. Keep the 6D evidence, RV-free
 speed floors, and unresolved luminosity or systemic-RV scenarios in separate

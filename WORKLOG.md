@@ -1,5 +1,19 @@
 # Work log
 
+## 2026-12-04
+
+- Built the DR3 population figure reference from the frozen preferred-source
+  caches on Perlmutter. Used a stable seeded hash across eligible Gaia IDs,
+  applied the cached distance and RV decisions, and evaluated the shared Gala
+  v2 energy and CMD quantities for the sample. Reused the matched Iron
+  calibration with exact Gaia and DESI keys. The first run found that the
+  historical shards encode the template domain in the stellar class and RVS
+  fields. Updated the reader and reran on CPU compute resources.
+- Added `hvs/population_reference.py`, `scripts/plot_dr3_population.py` and
+  the shared style. Checked order-independent sampling, source membership,
+  per-panel bin counts, PDF renders, and offline redraw. The sample and
+  presentation artifacts are in the internal handoff.
+
 ## 2026-12-03
 
 - Reconciled a frozen Gaia DR3 reporting cohort with its native RVS rows,
